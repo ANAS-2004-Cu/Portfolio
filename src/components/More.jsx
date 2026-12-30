@@ -54,6 +54,7 @@ export function Contact() {
           <Magnet as="button" type="button" onClick={copy}>{t('Copy email', 'انسخ الإيميل')}</Magnet>
           <Magnet className="ghost" href={profile.github} {...external}>GitHub</Magnet>
           <Magnet className="ghost" href={profile.linkedin} {...external}>LinkedIn</Magnet>
+          <Magnet className="ghost" href={profile.telegram} {...external}>Telegram</Magnet>
         </p>
         <p className="copied" role="status">
           {state === 'ok' && t('Copied', 'اتنسخ')}
