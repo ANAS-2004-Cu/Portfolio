@@ -28,9 +28,11 @@ const variants = {
   deck: lazy(() => import('./variants/Deck.jsx')),
   portrait: lazy(() => import('./variants/Portrait.jsx')),
 };
-const query = new URLSearchParams(location.search);
+// The compare page passes its choices in the hash, which survives any host.
+const query = new URLSearchParams(location.search || location.hash.slice(1));
+const embedded = query.has('embed');
 // The switcher shows only in preview builds or with ?pick
-const picking = import.meta.env.MODE === 'preview' || query.has('pick');
+const picking = !embedded && (import.meta.env.MODE === 'preview' || query.has('pick'));
 const asked = query.get('style');
 const first = looks.some(([id]) => id === asked) ? asked : 'space';
 
@@ -45,9 +47,9 @@ export default function App() {
   const [style, setStyle] = useState(first);
   const Variant = variants[style];
   const [lang, setLang] = useState(() =>
-    new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : read('lang') || 'en');
+    query.get('lang') === 'ar' ? 'ar' : read('lang') || 'en');
   const [theme, setTheme] = useState(() =>
-    new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : read('theme') || 'dark');
+    query.get('theme') || read('theme') || 'dark');
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -59,6 +61,29 @@ export default function App() {
     else delete document.documentElement.dataset.style;
     scrollTo({ top: 0, behavior: 'instant' });
   }, [style, Variant]);
+  // The compare page asks an embedded look to scroll itself, so motion can be watched side by side.
+  useEffect(() => {
+    if (!embedded) return;
+    let frame = 0;
+    const stop = () => cancelAnimationFrame(frame);
+    const tour = (e) => {
+      if (e.source !== window.parent || e.data !== 'tour') return;
+      stop();
+      scrollTo({ top: 0, behavior: 'instant' });
+      const t0 = performance.now();
+      const step = (now) => {
+        const end = document.documentElement.scrollHeight - innerHeight;
+        const k = Math.min(1, (now - t0) / 20000);
+        scrollTo({ top: end * k, behavior: 'instant' });
+        if (k < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+    addEventListener('message', tour);
+    addEventListener('wheel', stop, { passive: true });
+    addEventListener('touchstart', stop, { passive: true });
+    return () => { stop(); removeEventListener('message', tour); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+  }, []);
   const switcher = picking && <Switcher style={style} onPick={setStyle} />;
 
   const toggleLang = () => { const v = lang === 'ar' ? 'en' : 'ar'; setLang(v); write('lang', v); };
