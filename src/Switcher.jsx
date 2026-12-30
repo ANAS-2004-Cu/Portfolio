@@ -3,7 +3,7 @@ import { useState } from 'react';
 export const looks = [
   ['space', 'الفضاء'], ['mix', 'الخليط'], ['editorial', 'المجلة'], ['bento', 'Bento'], ['brutal', 'Brutalist'],
   ['sidebar', 'العمود الجانبي'], ['terminal', 'Terminal'], ['os', 'نظام تشغيل'], ['cinema', 'سينما'], ['orbit', 'كوكب 3D'],
-  ['fusion', 'دمج 1+9+10'], ['tunnel', 'النفق'], ['galaxy', 'المجرة'], ['deck', 'الكروت'],
+  ['fusion', 'دمج 1+9+10'], ['tunnel', 'النفق'], ['galaxy', 'المجرة'], ['deck', 'الكروت'], ['portrait', 'الصورة الكبيرة'],
 ];
 
 export default function Switcher({ style, onPick }) {
