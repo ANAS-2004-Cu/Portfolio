@@ -24,5 +24,9 @@ jobs:
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
+      # While Settings → Pages → Source is "Deploy from a branch", GitHub also publishes the raw
+      # repository on every push. Wait for that one to finish so the built site is published last.
+      # Delete this step after switching the source to "GitHub Actions".
+      - run: sleep 120
       - id: deploy
         uses: actions/deploy-pages@v4
