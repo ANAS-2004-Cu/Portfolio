@@ -15,8 +15,4 @@ const csp = {
   }],
 };
 
-// `vite build --mode preview` adds the look switcher and leaves the CSP to the preview host.
-export default defineConfig(({ mode }) => ({
-  base: './',
-  plugins: mode === 'preview' ? [react()] : [react(), csp],
-}));
+export default defineConfig({ base: './', plugins: [react(), csp] });

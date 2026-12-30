@@ -1,26 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '../i18n.js';
+import { crew as settings } from '../data.js';
+
+const forced = new URLSearchParams(location.search).has('crew');
+
+function firstVisit() {
+  try { return !sessionStorage.getItem('crew'); } catch { return true; }
+}
 
 // A crew of named cursors "builds" the page in front of the visitor.
-const names = ['Anas', 'React', 'Node', 'SQL', 'Redis', 'Expo', 'Kotlin', 'Java', 'Express', 'Firebase', 'SQLite', 'Python'];
-
-export default function Crew({ redo }) {
+export default function Crew({ lang }) {
   const t = useT();
   const run = useRef(null);
-  const [turn, setTurn] = useState(0);
+  const [turn, setTurn] = useState(() => (forced || settings.play === 'always' || firstVisit() ? 1 : 0));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const off = calm || (settings.play === 'off' && !forced);
 
   useEffect(() => {
-    if (calm) return;
+    if (off || !turn) return;
     let gone = false;
     scrollTo({ top: 0, behavior: 'instant' });
     Promise.all([import('cursor-crew'), document.fonts.ready]).then(([{ crew }]) => {
-      if (!gone) run.current = crew(null, { names, speed: 0.9, boxColor: '#8fb8ff' });
+      if (gone) return;
+      run.current = crew(null, { names: settings.names, speed: 0.9, boxColor: '#8fb8ff' });
+      try { sessionStorage.setItem('crew', '1'); } catch { /* private mode */ }
     });
     return () => { gone = true; run.current?.destroy(); };
-  }, [turn, redo, calm]);
+  }, [turn, off]);
 
-  if (calm) return null;
+  // New text means new sizes: end a running build instead of replaying it.
+  useEffect(() => () => run.current?.destroy(), [lang]);
+
+  if (off) return null;
   return (
     <button type="button" className="crew-again" data-crew-ignore onClick={() => setTurn((n) => n + 1)}>
       ↻ {t('Build it again', 'ابنيها تاني')}
