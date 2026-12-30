@@ -1,0 +1,3 @@
+:root[data-style=fusion] .cn-intro img{opacity:.6}
+.fu-globe{display:grid;justify-items:center;gap:24px;text-align:center;padding-block:80px}
+.fu-globe .globe{width:min(560px,100%)}

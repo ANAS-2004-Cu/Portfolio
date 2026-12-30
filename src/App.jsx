@@ -22,6 +22,10 @@ const variants = {
   os: lazy(() => import('./variants/Os.jsx')),
   cinema: lazy(() => import('./variants/Cinema.jsx')),
   orbit: lazy(() => import('./variants/Orbit.jsx')),
+  fusion: lazy(() => import('./variants/Fusion.jsx')),
+  tunnel: lazy(() => import('./variants/Tunnel.jsx')),
+  galaxy: lazy(() => import('./variants/Galaxy.jsx')),
+  deck: lazy(() => import('./variants/Deck.jsx')),
 };
 const query = new URLSearchParams(location.search);
 // The switcher shows only in preview builds or with ?pick
