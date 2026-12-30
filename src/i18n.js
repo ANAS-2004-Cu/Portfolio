@@ -13,6 +13,4 @@ export function useT() {
 
 export const spring = { type: 'spring', stiffness: 260, damping: 24 };
 export const soft = { type: 'spring', stiffness: 120, damping: 18 };
-export const EMAIL = 'anslahga2@gmail.com';
-export const GH = 'https://github.com/ANAS-2004-Cu';
 export const asset = (path) => import.meta.env.BASE_URL + path;

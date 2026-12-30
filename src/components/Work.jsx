@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { GH, soft, useT } from '../i18n.js';
-import { projects } from '../data.js';
+import { soft, useT } from '../i18n.js';
+import { also, projects } from '../data.js';
 import { Magnet, Reveal, Shot, external, spot } from './ui.jsx';
 import Sheet from './Sheet.jsx';
 
@@ -46,7 +46,7 @@ function Stage({ p }) {
         <motion.div className={p.phone ? 'screen' : 'screen solo'} style={{ rotateX, rotateY }}>
           <Shot {...p.desk} />
         </motion.div>
-      ) : <Modules />}
+      ) : p.diagram ? <Modules /> : null}
       {p.phone && (
         <motion.div className="phone" style={{ y: phoneY }}>
           <Shot {...p.phone} />
@@ -96,11 +96,14 @@ export default function Work() {
       <div className="stack">
         {projects.map((p) => <Scene key={p.id} p={p} onOpen={setOpen} />)}
       </div>
-      <Reveal className="also">
-        <h3>{t('Also', 'كمان')}</h3>
-        <p>{t('A browser extension with an admin dashboard for activation keys and usage credits (private code).', 'إضافة متصفح بلوحة تحكم لمفاتيح التفعيل ورصيد الاستخدام (الكود خاص).')}</p>
-        <p><a href={`${GH}/Azkari`} {...external}>Azkari</a>: {t('an Arabic adhkar app in React Native, with other contributors.', 'تطبيق أذكار عربي بـ React Native، مع مساهمين تانيين.')}</p>
-      </Reveal>
+      {also.length > 0 && (
+        <Reveal className="also">
+          <h3>{t('Also', 'كمان')}</h3>
+          {also.map((x) => (
+            <p key={x.text[0]}>{x.href && <><a href={x.href} {...external}>{x.name}</a>: </>}{t(x.text)}</p>
+          ))}
+        </Reveal>
+      )}
       <Sheet project={open} onClosed={() => setOpen(null)} />
     </section>
   );
