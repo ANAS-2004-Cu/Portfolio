@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { EMAIL, GH, spring, useT } from '../i18n.js';
 import { skills } from '../data.js';
-import { Magnet, Reveal, external } from './ui.jsx';
+import { Magnet, Reveal, external, spot } from './ui.jsx';
 
 export function Skills() {
   const t = useT();
@@ -11,7 +11,7 @@ export function Skills() {
       <Reveal><h2>{t('Skills', 'المهارات')}</h2></Reveal>
       <div className="skills">
         {skills.map(([title, items], i) => (
-          <Reveal className="skill" key={title[0]} delay={(i % 2) * 0.1}>
+          <Reveal className="skill" key={title[0]} delay={(i % 2) * 0.1} {...spot}>
             <h3>{t(title)}</h3>
             <motion.ul
               className="chips big" dir="ltr" initial="hide" whileInView="show" viewport={{ once: true }}

@@ -3,7 +3,9 @@ import { MotionConfig } from 'motion/react';
 import { Lang } from './i18n.js';
 import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
-import Marquee from './components/Marquee.jsx';
+import Backdrop from './components/Backdrop.jsx';
+import Cursor from './components/Cursor.jsx';
+import About from './components/About.jsx';
 import Work from './components/Work.jsx';
 import Demo from './components/Demo.jsx';
 import { Skills, Contact } from './components/More.jsx';
@@ -19,7 +21,7 @@ export default function App() {
   const [lang, setLang] = useState(() =>
     new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : read('lang') || 'en');
   const [theme, setTheme] = useState(() =>
-    read('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    read('theme') || 'dark');
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -30,6 +32,8 @@ export default function App() {
   return (
     <Lang.Provider value={lang}>
       <MotionConfig reducedMotion="user">
+        <Backdrop theme={theme} />
+        <Cursor />
         <Nav
           theme={theme}
           onTheme={() => { const v = theme === 'dark' ? 'light' : 'dark'; setTheme(v); write('theme', v); }}
@@ -37,7 +41,7 @@ export default function App() {
         />
         <main>
           <Hero />
-          <Marquee />
+          <About />
           <Work />
           <Demo />
           <Skills />

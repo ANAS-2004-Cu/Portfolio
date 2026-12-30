@@ -6,7 +6,7 @@ const code = (repo) => ({ label: ['Code', 'الكود'], href: `${GH}/${repo}` }
 
 export const projects = [
   {
-    id: 'onestock', name: 'OneStock', tone: '#0e3b4a',
+    id: 'onestock', name: 'OneStock', tone: '#22b8e0',
     desk: desk('onestock-d.webp', 'OneStock web store home page'),
     phone: phone('onestock-m.webp', 'OneStock on a phone screen'),
     one: ['A shop app and website that run without paying for servers.', 'تطبيق وموقع لمحل، من غير ما يدفع تمن سيرفرات.'],
@@ -17,7 +17,7 @@ export const projects = [
     links: [{ label: ['Live site', 'الموقع'], href: 'https://onestock-store--anous.expo.app' }, code('OneStock')],
   },
   {
-    id: 'airbridge', name: 'AirBridge', tone: '#4a2213',
+    id: 'airbridge', name: 'AirBridge', tone: '#ff7a3d',
     desk: desk('airbridge-d.webp', 'AirBridge transfer screen on desktop'),
     phone: phone('airbridge-m.webp', 'AirBridge on a phone screen'),
     one: ['Move a file between two devices with a short code. No sign-in.', 'انقل ملف بين جهازين بكود قصير، من غير تسجيل دخول.'],
@@ -28,7 +28,7 @@ export const projects = [
     links: [{ label: ['Try it', 'جربه'], href: 'https://anous-space.vercel.app/airbridge' }, code('ANOUS-SPACE')],
   },
   {
-    id: 'plusaxis', name: 'PlusAxis', tone: '#4a1620',
+    id: 'plusaxis', name: 'PlusAxis', tone: '#ff4d6a',
     desk: desk('plusaxis-d.webp', 'PlusAxis shop screen with demo data', 640),
     one: ['A local-first core for shops and tutoring centres.', 'نواة للمحلات والسناتر تشتغل محلياً حتى من غير نت.'],
     tags: ['TypeScript', 'Node.js', 'SQLite'],
@@ -38,7 +38,7 @@ export const projects = [
     links: [code('plusaxis-core')],
   },
   {
-    id: 'wameed', name: 'WAMEED Vision', tone: '#123a30',
+    id: 'wameed', name: 'WAMEED Vision', tone: '#2fe0a5',
     one: ['An offline Android assistant for blind and low-vision users.', 'مساعد أندرويد أوفلاين للمكفوفين وضعاف البصر.'],
     tags: ['Kotlin', 'Android', 'On-device AI'],
     problem: ['Blind and low-vision users need help that works without internet.', 'المكفوفين وضعاف البصر محتاجين مساعدة تشتغل من غير نت.'],
