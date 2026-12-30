@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Lang } from './i18n.js';
+import Switcher, { looks } from './Switcher.jsx';
 import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import Backdrop from './components/Backdrop.jsx';
@@ -18,10 +19,15 @@ const variants = {
   mix: lazy(() => import('./variants/Mix.jsx')),
   sidebar: lazy(() => import('./variants/Sidebar.jsx')),
   terminal: lazy(() => import('./variants/Terminal.jsx')),
+  os: lazy(() => import('./variants/Os.jsx')),
+  cinema: lazy(() => import('./variants/Cinema.jsx')),
+  orbit: lazy(() => import('./variants/Orbit.jsx')),
 };
-const style = new URLSearchParams(location.search).get('style');
-const Variant = Object.hasOwn(variants, style) ? variants[style] : null;
-if (Variant) document.documentElement.dataset.style = style;
+const query = new URLSearchParams(location.search);
+// The switcher shows only in preview builds or with ?pick
+const picking = import.meta.env.MODE === 'preview' || query.has('pick');
+const asked = query.get('style');
+const first = looks.some(([id]) => id === asked) ? asked : 'space';
 
 function read(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -31,6 +37,8 @@ function write(key, value) {
 }
 
 export default function App() {
+  const [style, setStyle] = useState(first);
+  const Variant = variants[style];
   const [lang, setLang] = useState(() =>
     new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : read('lang') || 'en');
   const [theme, setTheme] = useState(() =>
@@ -41,6 +49,12 @@ export default function App() {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => {
+    if (Variant) document.documentElement.dataset.style = style;
+    else delete document.documentElement.dataset.style;
+    scrollTo({ top: 0, behavior: 'instant' });
+  }, [style, Variant]);
+  const switcher = picking && <Switcher style={style} onPick={setStyle} />;
 
   const toggleLang = () => { const v = lang === 'ar' ? 'en' : 'ar'; setLang(v); write('lang', v); };
 
@@ -51,6 +65,7 @@ export default function App() {
       <Lang.Provider value={lang}>
         <MotionConfig reducedMotion="user">
           <Suspense fallback={null}><Variant theme={theme} onTheme={toggleTheme} onLang={toggleLang} /></Suspense>
+          {switcher}
         </MotionConfig>
       </Lang.Provider>
     );
@@ -74,6 +89,7 @@ export default function App() {
           <Skills />
           <Contact />
         </main>
+        {switcher}
       </MotionConfig>
     </Lang.Provider>
   );
