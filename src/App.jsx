@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Lang } from './i18n.js';
 import Nav from './components/Nav.jsx';
@@ -9,6 +9,16 @@ import About from './components/About.jsx';
 import Work from './components/Work.jsx';
 import Demo from './components/Demo.jsx';
 import { Skills, Contact } from './components/More.jsx';
+
+// Alternative looks, picked with ?style=
+const variants = {
+  editorial: lazy(() => import('./variants/Editorial.jsx')),
+  bento: lazy(() => import('./variants/Bento.jsx')),
+  brutal: lazy(() => import('./variants/Brutal.jsx')),
+};
+const style = new URLSearchParams(location.search).get('style');
+const Variant = Object.hasOwn(variants, style) ? variants[style] : null;
+if (Variant) document.documentElement.dataset.style = style;
 
 function read(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -27,7 +37,19 @@ export default function App() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
-  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => { document.documentElement.dataset.theme = Variant ? 'light' : theme; }, [theme]);
+
+  const toggleLang = () => { const v = lang === 'ar' ? 'en' : 'ar'; setLang(v); write('lang', v); };
+
+  if (Variant) {
+    return (
+      <Lang.Provider value={lang}>
+        <MotionConfig reducedMotion="user">
+          <Suspense fallback={null}><Variant onLang={toggleLang} /></Suspense>
+        </MotionConfig>
+      </Lang.Provider>
+    );
+  }
 
   return (
     <Lang.Provider value={lang}>
@@ -37,7 +59,7 @@ export default function App() {
         <Nav
           theme={theme}
           onTheme={() => { const v = theme === 'dark' ? 'light' : 'dark'; setTheme(v); write('theme', v); }}
-          onLang={() => { const v = lang === 'ar' ? 'en' : 'ar'; setLang(v); write('lang', v); }}
+          onLang={toggleLang}
         />
         <main>
           <Hero />
