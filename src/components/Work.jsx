@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { GH, soft, useT } from '../i18n.js';
 import { projects } from '../data.js';
-import { Magnet, Reveal, Shot, external } from './ui.jsx';
+import { Magnet, Reveal, Shot, external, spot } from './ui.jsx';
 import Sheet from './Sheet.jsx';
 
 function Modules() {
@@ -56,40 +56,45 @@ function Stage({ p }) {
   );
 }
 
-// Cards stick and stack; each one shrinks a little as the next arrives.
-function Card({ p, index, progress, onOpen }) {
+// Each project is a full-width scene: the screenshot grows into place as it arrives.
+function Scene({ p, onOpen }) {
   const t = useT();
+  const ref = useRef(null);
   const calm = useReducedMotion();
-  const n = projects.length;
-  const scale = useTransform(progress, [index / n, 1], [1, calm ? 1 : 1 - (n - 1 - index) * 0.04]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 20%'] });
+  const grow = useSpring(scrollYProgress, { stiffness: 100, damping: 24 });
+  const scale = useTransform(grow, [0, 1], [calm ? 1 : 0.82, 1]);
+  const rotateX = useTransform(grow, [0, 1], [calm ? 0 : 22, 0]);
 
   return (
-    <motion.article id={p.id} className="project" style={{ scale, '--i': index, '--tone': p.tone }}>
-      <Stage p={p} />
+    <article id={p.id} ref={ref} className="project" style={{ '--tone': p.tone }} {...spot}>
       <Reveal className="info">
         <h3 dir="ltr">{p.name}</h3>
-        <p className="one">{t(p.one)}</p>
-        <ul className="chips" dir="ltr">{p.tags.map((x) => <li key={x}>{x}</li>)}</ul>
-        <p className="actions">
-          <Magnet as="button" type="button" aria-haspopup="dialog" onClick={() => onOpen(p)}>{t('The full story', 'الحكاية كاملة')}</Magnet>
-          {p.links.map((l) => <Magnet key={l.href} className="ghost" href={l.href} {...external}>{t(l.label)}</Magnet>)}
-        </p>
+        <div>
+          <p className="one">{t(p.one)}</p>
+          <ul className="chips" dir="ltr">{p.tags.map((x) => <li key={x}>{x}</li>)}</ul>
+          <p className="actions">
+            <Magnet as="button" type="button" aria-haspopup="dialog" onClick={() => onOpen(p)}>{t('The full story', 'الحكاية كاملة')}</Magnet>
+            {p.links.map((l) => <Magnet key={l.href} className="ghost" href={l.href} {...external}>{t(l.label)}</Magnet>)}
+          </p>
+        </div>
       </Reveal>
-    </motion.article>
+      <motion.div className="rise" style={{ scale, rotateX }}>
+        <Stage p={p} />
+      </motion.div>
+    </article>
   );
 }
 
 export default function Work() {
   const t = useT();
-  const ref = useRef(null);
   const [open, setOpen] = useState(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
   return (
     <section id="work" className="wrap section">
       <Reveal><h2>{t('Selected work', 'أهم الشغل')}</h2></Reveal>
-      <div ref={ref} className="stack">
-        {projects.map((p, i) => <Card key={p.id} p={p} index={i} progress={scrollYProgress} onOpen={setOpen} />)}
+      <div className="stack">
+        {projects.map((p) => <Scene key={p.id} p={p} onOpen={setOpen} />)}
       </div>
       <Reveal className="also">
         <h3>{t('Also', 'كمان')}</h3>

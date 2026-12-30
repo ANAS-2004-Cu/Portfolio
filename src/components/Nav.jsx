@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { spring, useT } from '../i18n.js';
 
 const links = [
+  ['about', ['About', 'عني']],
   ['work', ['Work', 'الشغل']],
   ['offline', ['Demo', 'تجربة']],
   ['skills', ['Skills', 'المهارات']],
