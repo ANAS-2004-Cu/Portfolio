@@ -1,12 +1,64 @@
-import { GH } from './i18n.js';
+// ═══ كل محتوى الموقع في الملف ده. الشرح: docs/GUIDE.ar.md ═══
+// Every piece of content on the site is in this file.
+// Each sentence is written twice: ['English', 'عربي'].
+
+export const profile = {
+  name: ['Anas Gamal', 'أنس جمال'],
+  email: 'anslahga2@gmail.com',
+  github: 'https://github.com/ANAS-2004-Cu',
+  linkedin: 'https://linkedin.com/in/ans2004',
+  photo: 'me.jpg', // in public/img/
+  availability: ['Open to internships, jobs and freelance', 'متاح للتدريب والشغل والفريلانس'],
+  intro: ['I turn everyday business problems into apps that are fast, cheap to run, and keep working when the internet doesn’t.', 'بحوّل مشاكل الشغل اليومية لتطبيقات سريعة، تشغيلها رخيص، وتفضل شغالة حتى لو النت مش مساعد.'],
+  // Typed one after another under the name
+  roles: [
+    ['Backend developer', 'مطور باك إند'],
+    ['Full-stack developer', 'مطور فول ستاك'],
+    ['React Native app builder', 'ببني تطبيقات React Native'],
+  ],
+};
+
+export const about = {
+  big: ['I’m a Computer Science student at Cairo University who likes shipping things people can actually open and use.', 'طالب علوم حاسب في جامعة القاهرة، وبحب أطلع حاجات الناس تقدر تفتحها وتستخدمها فعلاً.'],
+  small: ['Class of 2027. Based in Cairo.', 'دفعة 2027. من القاهرة.'],
+  // The two rings of technologies that turn
+  rings: [
+    ['TypeScript', 'Node.js', 'React', 'SQL'],
+    ['Kotlin', 'Expo', 'Redis', 'Python', 'Firebase', 'Workers'],
+  ],
+  facts: [
+    { title: ['Offline first', 'شغال من غير نت'], text: ['Local data, sync when the connection returns.', 'البيانات على الجهاز، والمزامنة لما النت يرجع.'] },
+    { title: ['Cheap to run', 'تشغيله رخيص'], text: ['OneStock runs on free plans.', 'OneStock شغال على خطط مجانية.'] },
+    { title: ['Arabic and English', 'عربي وإنجليزي'], text: ['Right-to-left is part of the design, not a patch.', 'اتجاه اليمين للشمال جزء من التصميم، مش ترقيع.'] },
+  ],
+};
+
+// Cursor Crew: 'first-visit' (مرة في أول زيارة) | 'always' (كل مرة) | 'off' (مقفول)
+export const crew = {
+  play: 'first-visit',
+  names: ['Anas', 'React', 'Node', 'SQL', 'Redis', 'Expo', 'Kotlin', 'Java', 'Express', 'Firebase', 'SQLite', 'Python'],
+};
+
+// The tilted wall of screenshots on the first screen: files from public/img/
+export const wall = [
+  ['onestock-d.webp', 'space-d.webp', 'plusaxis-d.webp', 'space-mail.webp', 'airbridge-d.webp'],
+  ['space-pad.webp', 'onestock-cats.webp', 'airbridge-d.webp', 'space-ttt.webp', 'onestock-d.webp'],
+  ['plusaxis-d.webp', 'space-mail.webp', 'onestock-cats.webp', 'space-d.webp', 'space-pad.webp'],
+];
+
+// Short mentions under the projects
+export const also = [
+  { text: ['A browser extension with an admin dashboard for activation keys and usage credits (private code).', 'إضافة متصفح بلوحة تحكم لمفاتيح التفعيل ورصيد الاستخدام (الكود خاص).'] },
+  { name: 'Azkari', href: 'https://github.com/ANAS-2004-Cu/Azkari', text: ['an Arabic adhkar app in React Native, with other contributors.', 'تطبيق أذكار عربي بـ React Native، مع مساهمين تانيين.'] },
+];
 
 const desk = (src, alt, h = 800) => ({ src, alt, w: 1280, h });
 const phone = (src, alt) => ({ src, alt, w: 600, h: 1022 });
-const code = (repo) => ({ label: ['Code', 'الكود'], href: `${GH}/${repo}` });
+const code = (repo) => ({ label: ['Code', 'الكود'], href: `${profile.github}/${repo}` });
 
 export const projects = [
   {
-    id: 'onestock', name: 'OneStock', tone: '#0e3b4a',
+    id: 'onestock', name: 'OneStock', tone: '#22b8e0',
     desk: desk('onestock-d.webp', 'OneStock web store home page'),
     phone: phone('onestock-m.webp', 'OneStock on a phone screen'),
     one: ['A shop app and website that run without paying for servers.', 'تطبيق وموقع لمحل، من غير ما يدفع تمن سيرفرات.'],
@@ -17,7 +69,7 @@ export const projects = [
     links: [{ label: ['Live site', 'الموقع'], href: 'https://onestock-store--anous.expo.app' }, code('OneStock')],
   },
   {
-    id: 'airbridge', name: 'AirBridge', tone: '#4a2213',
+    id: 'airbridge', name: 'AirBridge', tone: '#ff7a3d',
     desk: desk('airbridge-d.webp', 'AirBridge transfer screen on desktop'),
     phone: phone('airbridge-m.webp', 'AirBridge on a phone screen'),
     one: ['Move a file between two devices with a short code. No sign-in.', 'انقل ملف بين جهازين بكود قصير، من غير تسجيل دخول.'],
@@ -28,7 +80,7 @@ export const projects = [
     links: [{ label: ['Try it', 'جربه'], href: 'https://anous-space.vercel.app/airbridge' }, code('ANOUS-SPACE')],
   },
   {
-    id: 'plusaxis', name: 'PlusAxis', tone: '#4a1620',
+    id: 'plusaxis', name: 'PlusAxis', tone: '#ff4d6a',
     desk: desk('plusaxis-d.webp', 'PlusAxis shop screen with demo data', 640),
     one: ['A local-first core for shops and tutoring centres.', 'نواة للمحلات والسناتر تشتغل محلياً حتى من غير نت.'],
     tags: ['TypeScript', 'Node.js', 'SQLite'],
@@ -38,7 +90,8 @@ export const projects = [
     links: [code('plusaxis-core')],
   },
   {
-    id: 'wameed', name: 'WAMEED Vision', tone: '#123a30',
+    id: 'wameed', name: 'WAMEED Vision', tone: '#2fe0a5',
+    diagram: true, // no screenshot yet: draws the modules diagram instead
     one: ['An offline Android assistant for blind and low-vision users.', 'مساعد أندرويد أوفلاين للمكفوفين وضعاف البصر.'],
     tags: ['Kotlin', 'Android', 'On-device AI'],
     problem: ['Blind and low-vision users need help that works without internet.', 'المكفوفين وضعاف البصر محتاجين مساعدة تشتغل من غير نت.'],

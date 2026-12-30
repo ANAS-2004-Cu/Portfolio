@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { spring, useT } from '../i18n.js';
+import { profile } from '../data.js';
 
 const links = [
+  ['about', ['About', 'عني']],
   ['work', ['Work', 'الشغل']],
   ['offline', ['Demo', 'تجربة']],
   ['skills', ['Skills', 'المهارات']],
@@ -28,7 +30,7 @@ export default function Nav({ theme, onTheme, onLang }) {
     <>
       <motion.div className="progress" style={{ scaleX: progress }} />
       <header className="top">
-        <a className="brand" href="#home" dir="ltr">Anas Gamal</a>
+        <a className="brand" href="#home" dir="ltr">{profile.name[0]}</a>
         <nav aria-label={t('Main', 'الرئيسية')}>
           <ul className="menu">
             {links.map(([id, label]) => (

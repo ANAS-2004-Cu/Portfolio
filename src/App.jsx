@@ -3,10 +3,16 @@ import { MotionConfig } from 'motion/react';
 import { Lang } from './i18n.js';
 import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
-import Marquee from './components/Marquee.jsx';
+import Backdrop from './components/Backdrop.jsx';
+import Cursor from './components/Cursor.jsx';
+import About from './components/About.jsx';
 import Work from './components/Work.jsx';
 import Demo from './components/Demo.jsx';
+import Crew from './components/Crew.jsx';
 import { Skills, Contact } from './components/More.jsx';
+
+// ?lang=ar and ?theme=light make shareable links
+const query = new URLSearchParams(location.search);
 
 function read(key) {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -16,10 +22,8 @@ function write(key, value) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState(() =>
-    new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : read('lang') || 'en');
-  const [theme, setTheme] = useState(() =>
-    read('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  const [lang, setLang] = useState(() => (query.get('lang') === 'ar' ? 'ar' : read('lang') || 'en'));
+  const [theme, setTheme] = useState(() => (query.get('theme') === 'light' ? 'light' : read('theme') || 'dark'));
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -27,22 +31,24 @@ export default function App() {
   }, [lang]);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
+  const toggleLang = () => { const v = lang === 'ar' ? 'en' : 'ar'; setLang(v); write('lang', v); };
+  const toggleTheme = () => { const v = theme === 'dark' ? 'light' : 'dark'; setTheme(v); write('theme', v); };
+
   return (
     <Lang.Provider value={lang}>
       <MotionConfig reducedMotion="user">
-        <Nav
-          theme={theme}
-          onTheme={() => { const v = theme === 'dark' ? 'light' : 'dark'; setTheme(v); write('theme', v); }}
-          onLang={() => { const v = lang === 'ar' ? 'en' : 'ar'; setLang(v); write('lang', v); }}
-        />
+        <Backdrop theme={theme} />
+        <Cursor />
+        <Nav theme={theme} onTheme={toggleTheme} onLang={toggleLang} />
         <main>
           <Hero />
-          <Marquee />
+          <About />
           <Work />
           <Demo />
           <Skills />
           <Contact />
         </main>
+        <Crew lang={lang} />
       </MotionConfig>
     </Lang.Provider>
   );
