@@ -7,6 +7,7 @@ export const profile = {
   email: 'anslahga2@gmail.com',
   github: 'https://github.com/ANAS-2004-Cu',
   linkedin: 'https://linkedin.com/in/ans2004',
+  telegram: 'https://t.me/ans2004123',
   photo: 'me.jpg', // in public/img/
   availability: ['Open to internships, jobs and freelance', 'متاح للتدريب والشغل والفريلانس'],
   intro: ['I turn everyday business problems into apps that are fast, cheap to run, and keep working when the internet doesn’t.', 'بحوّل مشاكل الشغل اليومية لتطبيقات سريعة، تشغيلها رخيص، وتفضل شغالة حتى لو النت مش مساعد.'],
