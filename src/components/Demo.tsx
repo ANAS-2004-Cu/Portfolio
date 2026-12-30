@@ -34,14 +34,14 @@ export default function Demo() {
     <section id="offline" className="wrap section demo">
       <Reveal>
         <h2>{t('Cut the internet. Keep selling.', 'اقطع النت. وكمّل بيع.')}</h2>
-        <p className="say">{t('A small simulation of how I like apps to behave: an order shows up the moment you tap, then syncs when the connection is back.', 'محاكاة صغيرة للطريقة اللي بحب التطبيقات تشتغل بيها: الأوردر يظهر أول ما تدوس، ويتزامن لما النت يرجع.')}</p>
+        <p className="say">{t('A small simulation of how I like apps to behave: an order shows up the moment you tap, then syncs when the connection is back.', 'محاكاة صغيرة للطريقة اللي بحب التطبيقات تشتغل بيها: الطلب يظهر أول ما تدوس، ويتزامن لما النت يرجع.')}</p>
       </Reveal>
       <Reveal delay={0.1} className={`pos ${online ? '' : 'cut'}`}>
         <button type="button" role="switch" aria-checked={online} className="net" onClick={() => setOnline(!online)}>
           <span className="knob"><motion.i layout transition={spring} /></span>
           {t('Internet', 'النت')}
         </button>
-        <Magnet as="button" type="button" onClick={add}>{t('New order', 'أوردر جديد')}</Magnet>
+        <Magnet as="button" type="button" onClick={add}>{t('New order', 'طلب جديد')}</Magnet>
         <p className="state" role="status">
           {!online ? t(`Offline. ${waiting} waiting to sync.`, `مفيش نت. ${waiting} مستنيين المزامنة.`)
             : waiting ? t(`Syncing ${waiting}…`, `بيزامن ${waiting}…`) : t('Online. Everything is saved.', 'متصل. كله محفوظ.')}
@@ -54,13 +54,13 @@ export default function Demo() {
                 initial={{ opacity: 0, y: -24, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
               >
-                <b>{t(`Order ${o.n}`, `أوردر ${o.n}`)}</b>
+                <b>{t(`Order ${o.n}`, `طلب ${o.n}`)}</b>
                 <span>{o.saved ? t('Saved', 'اتحفظ') : t('On this device', 'على الجهاز')}</span>
               </motion.li>
             ))}
           </AnimatePresence>
         </ol>
-        {!orders.length && <p className="empty">{t('No orders yet. Add one.', 'لسه مفيش أوردرات. ضيف واحد.')}</p>}
+        {!orders.length && <p className="empty">{t('No orders yet. Add one.', 'لسه مفيش طلبات. ضيف واحد.')}</p>}
       </Reveal>
     </section>
   );

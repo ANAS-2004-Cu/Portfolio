@@ -11,18 +11,18 @@ export const profile: Profile = {
   linkedin: 'https://linkedin.com/in/ans2004',
   telegram: 'https://t.me/ans2004123',
   photo: 'me.jpg', // in public/img/
-  availability: ['Open to internships, jobs and freelance', 'متاح للتدريب والشغل والفريلانس'],
+  availability: ['Open to internships, jobs and freelance', 'متاح للتدريب والشغل والـ Freelance'],
   intro: ['I turn everyday business problems into apps that are fast, cheap to run, and keep working when the internet doesn’t.', 'بحوّل مشاكل الشغل اليومية لتطبيقات سريعة، تشغيلها رخيص، وتفضل شغالة حتى لو النت مش مساعد.'],
   // Typed one after another under the name
   roles: [
-    ['Backend developer', 'مطور باك إند'],
-    ['Full-stack developer', 'مطور فول ستاك'],
-    ['React Native app builder', 'ببني تطبيقات React Native'],
+    ['Backend developer', 'Backend Developer'],
+    ['Full-stack developer', 'Full-Stack Developer'],
+    ['React Native app builder', 'React Native Developer'],
   ],
 };
 
 export const about: About = {
-  big: ['I’m a Computer Science student at Cairo University who likes shipping things people can actually open and use.', 'طالب علوم حاسب في جامعة القاهرة، وبحب أطلع حاجات الناس تقدر تفتحها وتستخدمها فعلاً.'],
+  big: ['I’m a Computer Science student at Cairo University who likes shipping things people can actually open and use.', 'طالب Computer Science في جامعة القاهرة، وبحب أطلع حاجات الناس تقدر تفتحها وتستخدمها فعلاً.'],
   small: ['Class of 2027. Based in Cairo.', 'دفعة 2027. من القاهرة.'],
   // The two rings of technologies that turn
   rings: [
@@ -30,7 +30,7 @@ export const about: About = {
     ['Kotlin', 'Expo', 'Redis', 'Python', 'Firebase', 'Workers'],
   ],
   facts: [
-    { title: ['Offline first', 'شغال من غير نت'], text: ['Local data, sync when the connection returns.', 'البيانات على الجهاز، والمزامنة لما النت يرجع.'] },
+    { title: ['Offline first', 'Offline First'], text: ['Local data, sync when the connection returns.', 'البيانات على الجهاز، والمزامنة لما النت يرجع.'] },
     { title: ['Cheap to run', 'تشغيله رخيص'], text: ['OneStock runs on free plans.', 'OneStock شغال على خطط مجانية.'] },
     { title: ['Arabic and English', 'عربي وإنجليزي'], text: ['Right-to-left is part of the design, not a patch.', 'اتجاه اليمين للشمال جزء من التصميم، مش ترقيع.'] },
   ],
@@ -57,18 +57,18 @@ export const also: Note[] = [
 
 const desk = (src: string, alt: string, h = 800): Shot => ({ src, alt, w: 1280, h });
 const phone = (src: string, alt: string): Shot => ({ src, alt, w: 600, h: 1022 });
-const code = (repo: string) => ({ label: ['Code', 'الكود'] as Pair, href: `${profile.github}/${repo}` });
+const code = (repo: string) => ({ label: ['Code', 'Code'] as Pair, href: `${profile.github}/${repo}` });
 
 export const projects: Project[] = [
   {
     id: 'onestock', name: 'OneStock', tone: '#22b8e0',
     desk: desk('onestock-d.webp', 'OneStock web store home page'),
     phone: phone('onestock-m.webp', 'OneStock on a phone screen'),
-    one: ['A shop app and website that run without paying for servers.', 'تطبيق وموقع لمحل، من غير ما يدفع تمن سيرفرات.'],
+    one: ['A shop app and website that run without paying for servers.', 'تطبيق وموقع لمحل، من غير ما يدفع تمن Servers.'],
     tags: ['Expo', 'React Native', 'Firebase', 'Cloudflare Workers'],
-    problem: ['A small shop needs a phone app and a website, without paying for servers.', 'محل صغير محتاج تطبيق موبايل وموقع، من غير ما يدفع تمن سيرفرات.'],
-    built: ["One codebase for Android, iOS and web, with an admin panel, coupons, Arabic and English. Orders are priced and stock is updated on the server, not on the customer's device.", 'كود واحد للأندرويد وiOS والويب، ولوحة تحكم وكوبونات وعربي وإنجليزي. تسعير الأوردر وخصم المخزون بيحصلوا على السيرفر، مش على جهاز العميل.'],
-    status: ['Web version is deployed. Runs on free plans.', 'نسخة الويب منشورة، وشغال على خطط مجانية.'],
+    problem: ['A small shop needs a phone app and a website, without paying for servers.', 'محل صغير محتاج تطبيق موبايل وموقع، من غير ما يدفع تمن Servers.'],
+    built: ["One codebase for Android, iOS and web, with an admin panel, coupons, Arabic and English. Orders are priced and stock is updated on the server, not on the customer's device.", 'Codebase واحد لـ Android وiOS والـ Web، وAdmin Panel وكوبونات وعربي وإنجليزي. تسعير الطلب وخصم المخزون بيحصلوا على الـ Server، مش على جهاز العميل.'],
+    status: ['Web version is deployed. Runs on free plans.', 'نسخة الـ Web منشورة، وشغال على خطط مجانية.'],
     links: [{ label: ['Live site', 'الموقع'], href: 'https://onestock-store--anous.expo.app' }, code('OneStock')],
   },
   {
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     one: ['Move a file between two devices with a short code. No sign-in.', 'انقل ملف بين جهازين بكود قصير، من غير تسجيل دخول.'],
     tags: ['TypeScript', 'React', 'Vercel Functions', 'Redis', 'Web Crypto'],
     problem: ['Moving a file or a snippet between two devices usually means signing in somewhere.', 'نقل ملف أو نص بين جهازين غالباً محتاج تسجيل دخول في مكان ما.'],
-    built: ['Transfer by short code, link or QR, up to 200 MB, with optional end-to-end encryption and self-destructing shares. It is one tool inside my web workspace.', 'نقل بكود قصير أو لينك أو QR لحد 200 ميجا، وتشفير من الطرف للطرف لو حبيت، ومشاركة بتتمسح لوحدها. وهي أداة جوه مساحة الشغل بتاعتي.'],
+    built: ['Transfer by short code, link or QR, up to 200 MB, with optional end-to-end encryption and self-destructing shares. It is one tool inside my web workspace.', 'نقل بـ Code قصير أو Link أو QR لحد 200 MB، وEnd-to-End Encryption لو حبيت، ومشاركة بتتمسح لوحدها. وهي أداة جوه مساحة الشغل بتاعتي.'],
     status: ['Live and free to try.', 'شغال أونلاين وتقدر تجربه.'],
     links: [{ label: ['Try it', 'جربه'], href: 'https://anous-space.vercel.app/airbridge' }, code('ANOUS-SPACE')],
   },
@@ -89,27 +89,27 @@ export const projects: Project[] = [
     one: ['A collection of simple tools and games in one place.', 'مجمّع أدوات بسيطة وألعاب في مكان واحد.'],
     tags: ['TypeScript', 'React', 'Vite', 'Vercel'],
     problem: ['Small everyday tasks end up scattered across many sites full of sign-ups.', 'الحاجات الصغيرة اليومية بتتوزع على مواقع كتير وكلها عايزة تسجيل.'],
-    built: ['One workspace with file transfer, disposable email, a scratchpad and small games such as Tic-Tac-Toe and Bank El Haz. Arabic and English, keyboard friendly.', 'مساحة واحدة فيها نقل ملفات وبريد مؤقت ومفكرة وألعاب خفيفة زي إكس أو وبنك الحظ. عربي وإنجليزي، وسهلة بالكيبورد.'],
+    built: ['One workspace with file transfer, disposable email, a scratchpad and small games such as Tic-Tac-Toe and Bank El Haz. Arabic and English, keyboard friendly.', 'مساحة واحدة فيها نقل ملفات وبريد مؤقت ومفكرة وألعاب خفيفة زي إكس أو وبنك الحظ. عربي وإنجليزي، وسهلة بالـ Keyboard.'],
     status: ['Live and free to use.', 'شغال ومجاني.'],
     links: [{ label: ['Open it', 'افتحه'], href: 'https://anous-space.vercel.app' }, code('ANOUS-SPACE')],
   },
   {
     id: 'plusaxis', name: 'PlusAxis', tone: '#ff4d6a',
     desk: desk('plusaxis-d.webp', 'PlusAxis shop screen with demo data', 640),
-    one: ['A local-first core for shops and tutoring centres.', 'نواة للمحلات والسناتر تشتغل محلياً حتى من غير نت.'],
+    one: ['A local-first core for shops and tutoring centres.', 'Local-first Core للمحلات والسناتر، يشتغل حتى من غير نت.'],
     tags: ['TypeScript', 'Node.js', 'SQLite'],
     problem: ['Shops and tutoring centres lose money when the internet drops or records get edited.', 'المحلات والسناتر بتخسر لما النت يقطع أو السجلات تتعدل.'],
-    built: ['A shared core that runs on a local machine with optional cloud sync. Entries are only added, never edited, and money is stored as integers.', 'نواة مشتركة بتشتغل على جهاز في المكان، والمزامنة مع السحابة اختيارية. العمليات بتتضاف بس ومابتتعدلش، والفلوس أرقام صحيحة.'],
+    built: ['A shared core that runs on a local machine with optional cloud sync. Entries are only added, never edited, and money is stored as integers.', 'Core مشترك بيشتغل على جهاز في المكان، والمزامنة مع الـ Cloud اختيارية. العمليات بتتضاف بس ومابتتعدلش، والفلوس أرقام صحيحة.'],
     status: ['In development. Covered by 28 passing tests.', 'تحت التطوير. عليه 28 اختبار ناجحين.'],
     links: [code('plusaxis-core')],
   },
   {
     id: 'wameed', name: 'WAMEED Vision', tone: '#2fe0a5',
     diagram: true, // no screenshot yet: draws the modules diagram instead
-    one: ['An offline Android assistant for blind and low-vision users.', 'مساعد أندرويد أوفلاين للمكفوفين وضعاف البصر.'],
+    one: ['An offline Android assistant for blind and low-vision users.', 'مساعد Android بيشتغل Offline للمكفوفين وضعاف البصر.'],
     tags: ['Kotlin', 'Android', 'On-device AI'],
     problem: ['Blind and low-vision users need help that works without internet.', 'المكفوفين وضعاف البصر محتاجين مساعدة تشتغل من غير نت.'],
-    built: ['An offline Android assistant split into 16 modules, with safety checks separated from the AI agent.', 'مساعد أندرويد أوفلاين متقسم 16 موديول، وفحوصات الأمان فيه منفصلة عن الـAI agent.'],
+    built: ['An offline Android assistant split into 16 modules, with safety checks separated from the AI agent.', 'مساعد Android بيشتغل Offline متقسم لـ 16 Module، وفحوصات الأمان فيه منفصلة عن الـAI agent.'],
     status: ['In development.', 'تحت التطوير.'],
     links: [code('WAMEED-Vision')],
   },
@@ -117,7 +117,7 @@ export const projects: Project[] = [
 
 export const skills: [Pair, string[]][] = [
   [['Languages', 'اللغات'], ['TypeScript', 'JavaScript', 'Kotlin', 'Java', 'Python', 'C++', 'SQL']],
-  [['Backend', 'الباك إند'], ['Node.js', 'Express', 'REST APIs', 'Cloudflare Workers', 'Vercel Functions']],
+  [['Backend', 'Backend'], ['Node.js', 'Express', 'REST APIs', 'Cloudflare Workers', 'Vercel Functions']],
   [['Apps & web', 'التطبيقات والويب'], ['React', 'React Native', 'Expo', 'Android']],
   [['Data', 'البيانات'], ['SQLite', 'Oracle', 'Firestore', 'Redis']],
 ];
