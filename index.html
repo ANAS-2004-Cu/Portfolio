@@ -1,49 +1,138 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Anas Gamal — Software Engineer</title>
 <meta name="description" content="Anas Gamal, backend and full-stack developer in Cairo.">
+<meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 </head>
 <body>
-<header>
+<nav class="top" aria-label="Main">
+<a class="brand" href="#home" dir="ltr">Anas Gamal</a>
+<ul class="menu">
+<li><a href="#work"><span lang="en">Work</span><span lang="ar">الشغل</span></a></li>
+<li><a href="#offline"><span lang="en">Demo</span><span lang="ar">تجربة</span></a></li>
+<li><a href="#skills"><span lang="en">Skills</span><span lang="ar">المهارات</span></a></li>
+<li><a href="#contact"><span lang="en">Contact</span><span lang="ar">تواصل</span></a></li>
+</ul>
 <button id="lang" type="button">العربية</button>
-<div class="hero">
-<div>
+</nav>
+<main>
+<section class="hero" id="home">
+<div class="intro">
 <p class="badge"><span lang="en">Open to internships, jobs and freelance</span><span lang="ar">متاح للتدريب والشغل والفريلانس</span></p>
-<h1><span lang="en">Anas Gamal</span><span lang="ar">أنس جمال</span></h1>
+<h1><span lang="en"><span class="w">Anas</span> <span class="w">Gamal</span></span><span lang="ar"><span class="w">أنس</span> <span class="w">جمال</span></span></h1>
 <p class="role"><span lang="en">Backend &amp; Full-Stack Developer</span><span lang="ar">مطور باك إند وفول ستاك</span></p>
 <p class="lead"><span lang="en">I turn everyday business problems into apps that are fast, cheap to run, and keep working when the internet doesn’t.</span><span lang="ar">بحوّل مشاكل الشغل اليومية لتطبيقات سريعة، تشغيلها رخيص، وتفضل شغالة حتى لو النت مش مساعد.</span></p>
-<p class="muted"><span lang="en">Computer Science, Cairo University · Class of 2027</span><span lang="ar">علوم حاسب، جامعة القاهرة · دفعة 2027</span></p>
-<p class="links"><a class="btn" href="mailto:anslahga2@gmail.com"><span lang="en">Work with me</span><span lang="ar">اشتغل معايا</span></a><a class="btn ghost" href="https://github.com/ANAS-2004-Cu">GitHub</a><a class="btn ghost" href="https://linkedin.com/in/ans2004">LinkedIn</a></p>
+<p class="actions"><a class="btn magnet" href="#work"><span lang="en">See the work</span><span lang="ar">شوف الشغل</span></a><a class="btn ghost magnet" href="mailto:anslahga2@gmail.com"><span lang="en">Work with me</span><span lang="ar">اشتغل معايا</span></a></p>
+<p class="muted"><span lang="en">Computer Science, Cairo University, class of 2027</span><span lang="ar">علوم حاسب، جامعة القاهرة، دفعة 2027</span></p>
 </div>
-<img class="me" src="img/me.jpg" width="560" height="490" alt="Anas Gamal">
+<div class="portrait">
+<figure class="shot"><img src="img/me.jpg" width="560" height="560" alt="Anas Gamal" fetchpriority="high"></figure>
 </div>
-<ul class="stats">
-<li><b dir="ltr">3</b><span lang="en">platforms from one OneStock codebase</span><span lang="ar">منصات من كود OneStock واحد</span></li>
-<li><b dir="ltr">200 MB</b><span lang="en">per transfer in AirBridge</span><span lang="ar">للنقلة الواحدة في AirBridge</span></li>
-<li><b dir="ltr">16</b><span lang="en">modules in WAMEED Vision</span><span lang="ar">موديول في WAMEED Vision</span></li>
-<li><b dir="ltr">28</b><span lang="en">passing tests in PlusAxis</span><span lang="ar">اختبار ناجح في PlusAxis</span></li>
-</ul>
-</header>
-<main>
+</section>
+
+<div class="strip" aria-hidden="true" dir="ltr"><div class="track"><div><img src="img/onestock-d.webp" alt="" width="1280" height="800" class="d"><img src="img/airbridge-m.webp" alt="" width="600" height="1022" class="m"><img src="img/plusaxis-d.webp" alt="" width="1280" height="640" class="d"><img src="img/onestock-m.webp" alt="" width="600" height="1022" class="m"><img src="img/space-d.webp" alt="" width="1280" height="800" class="d"><img src="img/space-m.webp" alt="" width="600" height="1022" class="m"><img src="img/airbridge-d.webp" alt="" width="1280" height="800" class="d"></div><div><img src="img/onestock-d.webp" alt="" width="1280" height="800" class="d"><img src="img/airbridge-m.webp" alt="" width="600" height="1022" class="m"><img src="img/plusaxis-d.webp" alt="" width="1280" height="640" class="d"><img src="img/onestock-m.webp" alt="" width="600" height="1022" class="m"><img src="img/space-d.webp" alt="" width="1280" height="800" class="d"><img src="img/space-m.webp" alt="" width="600" height="1022" class="m"><img src="img/airbridge-d.webp" alt="" width="1280" height="800" class="d"></div></div></div>
+
+<section id="work" class="section">
 <h2><span lang="en">Selected work</span><span lang="ar">أهم الشغل</span></h2>
-<article><img src="img/onestock.jpg" alt="OneStock web store home page" width="1280" height="800" loading="lazy"><div class="body"><h3>OneStock</h3><p class="tags" dir="ltr">Expo · React Native · Firebase · Cloudflare Workers</p><dl><dt><span lang="en">Problem</span><span lang="ar">المشكلة</span></dt><dd><span lang="en">A small shop needs a phone app and a website, without paying for servers.</span><span lang="ar">محل صغير محتاج تطبيق موبايل وموقع، من غير ما يدفع تمن سيرفرات.</span></dd><dt><span lang="en">What I built</span><span lang="ar">اللي بنيته</span></dt><dd><span lang="en">One codebase for Android, iOS and web, with an admin panel, coupons, Arabic and English. Orders are priced and stock is updated on the server, not on the customer's device.</span><span lang="ar">كود واحد للأندرويد وiOS والويب، ولوحة تحكم وكوبونات وعربي وإنجليزي. تسعير الأوردر وخصم المخزون بيحصلوا على السيرفر، مش على جهاز العميل.</span></dd><dt><span lang="en">Where it stands</span><span lang="ar">وصل لفين</span></dt><dd><span lang="en">Web version is deployed. Runs on free plans.</span><span lang="ar">نسخة الويب منشورة، وشغال على خطط مجانية.</span></dd></dl><p class="links"><a href="https://onestock-store--anous.expo.app" target="_blank" rel="noopener"><span lang="en">Live site</span><span lang="ar">الموقع</span> ↗</a><a href="https://github.com/ANAS-2004-Cu/OneStock" target="_blank" rel="noopener"><span lang="en">Code</span><span lang="ar">الكود</span> ↗</a></p></div></article><article><img src="img/airbridge.jpg" alt="AirBridge transfer screen" width="1280" height="800" loading="lazy"><div class="body"><h3>AirBridge · ANOUS-SPACE</h3><p class="tags" dir="ltr">TypeScript · React · Vercel Functions · Redis · Web Crypto</p><dl><dt><span lang="en">Problem</span><span lang="ar">المشكلة</span></dt><dd><span lang="en">Moving a file or a snippet between two devices usually means signing in somewhere.</span><span lang="ar">نقل ملف أو نص بين جهازين غالباً محتاج تسجيل دخول في مكان ما.</span></dd><dt><span lang="en">What I built</span><span lang="ar">اللي بنيته</span></dt><dd><span lang="en">Transfer by short code, link or QR, up to 200 MB, with optional end-to-end encryption and self-destructing shares. It is one tool inside my web workspace.</span><span lang="ar">نقل بكود قصير أو لينك أو QR لحد 200 ميجا، وتشفير من الطرف للطرف لو حبيت، ومشاركة بتتمسح لوحدها. وهي أداة جوه مساحة الشغل بتاعتي.</span></dd><dt><span lang="en">Where it stands</span><span lang="ar">وصل لفين</span></dt><dd><span lang="en">Live and free to try.</span><span lang="ar">شغال أونلاين وتقدر تجربه.</span></dd></dl><p class="links"><a href="https://anous-space.vercel.app/airbridge" target="_blank" rel="noopener"><span lang="en">Try it</span><span lang="ar">جربه</span> ↗</a><a href="https://github.com/ANAS-2004-Cu/ANOUS-SPACE" target="_blank" rel="noopener"><span lang="en">Code</span><span lang="ar">الكود</span> ↗</a></p></div></article><article><img src="img/plusaxis.jpg" alt="PlusAxis shop screen with demo data" width="1280" height="640" loading="lazy"><div class="body"><h3>PlusAxis</h3><p class="tags" dir="ltr">TypeScript · Node.js · SQLite</p><dl><dt><span lang="en">Problem</span><span lang="ar">المشكلة</span></dt><dd><span lang="en">Shops and tutoring centres lose money when the internet drops or records get edited.</span><span lang="ar">المحلات والسناتر بتخسر لما النت يقطع أو السجلات تتعدل.</span></dd><dt><span lang="en">What I built</span><span lang="ar">اللي بنيته</span></dt><dd><span lang="en">A shared core that runs on a local machine with optional cloud sync. Entries are only added, never edited, and money is stored as integers.</span><span lang="ar">نواة مشتركة بتشتغل على جهاز في المكان، والمزامنة مع السحابة اختيارية. العمليات بتتضاف بس ومابتتعدلش، والفلوس أرقام صحيحة.</span></dd><dt><span lang="en">Where it stands</span><span lang="ar">وصل لفين</span></dt><dd><span lang="en">In development. Covered by 28 passing tests.</span><span lang="ar">تحت التطوير. عليه 28 اختبار ناجحين.</span></dd></dl><p class="links"><a href="https://github.com/ANAS-2004-Cu/plusaxis-core" target="_blank" rel="noopener"><span lang="en">Code</span><span lang="ar">الكود</span> ↗</a></p></div></article><article><div class="banner b" dir="ltr"><b>WAMEED Vision</b><span>Offline · On-device · Accessible</span></div><div class="body"><h3>WAMEED Vision</h3><p class="tags" dir="ltr">Kotlin · Android · On-device AI</p><dl><dt><span lang="en">Problem</span><span lang="ar">المشكلة</span></dt><dd><span lang="en">Blind and low-vision users need help that works without internet.</span><span lang="ar">المكفوفين وضعاف البصر محتاجين مساعدة تشتغل من غير نت.</span></dd><dt><span lang="en">What I built</span><span lang="ar">اللي بنيته</span></dt><dd><span lang="en">An offline Android assistant split into 16 modules, with safety checks separated from the AI agent.</span><span lang="ar">مساعد أندرويد أوفلاين متقسم 16 موديول، وفحوصات الأمان فيه منفصلة عن الـAI agent.</span></dd><dt><span lang="en">Where it stands</span><span lang="ar">وصل لفين</span></dt><dd><span lang="en">In development.</span><span lang="ar">تحت التطوير.</span></dd></dl><p class="links"><a href="https://github.com/ANAS-2004-Cu/WAMEED-Vision" target="_blank" rel="noopener"><span lang="en">Code</span><span lang="ar">الكود</span> ↗</a></p></div></article>
-<h2><span lang="en">Also</span><span lang="ar">كمان</span></h2>
-<ul>
-<li><span lang="en">A browser extension with an admin dashboard for activation keys and usage credits (private code).</span><span lang="ar">إضافة متصفح بلوحة تحكم لمفاتيح التفعيل ورصيد الاستخدام (الكود خاص).</span></li>
-<li><a href="https://github.com/ANAS-2004-Cu/Azkari">Azkari</a>: <span lang="en">an Arabic adhkar app in React Native, with other contributors.</span><span lang="ar">تطبيق أذكار عربي بـ React Native، مع مساهمين تانيين.</span></li>
-</ul>
+<article class="project" id="onestock" data-reveal>
+<div class="stage"><figure class="shot desk"><img src="img/onestock-d.webp" width="1280" height="800" alt="OneStock web store home page" loading="lazy" decoding="async"></figure><figure class="shot phone"><img src="img/onestock-m.webp" width="600" height="1022" alt="OneStock on a phone screen" loading="lazy" decoding="async"></figure></div>
+<div class="info">
+<h3 dir="ltr">OneStock</h3>
+<p class="one"><span lang="en">A shop app and website that run without paying for servers.</span><span lang="ar">تطبيق وموقع لمحل، من غير ما يدفع تمن سيرفرات.</span></p>
+<ul class="chips" dir="ltr"><li>Expo</li><li>React Native</li><li>Firebase</li><li>Cloudflare Workers</li></ul>
+<div class="more"><dl>
+<dt><span lang="en">Problem</span><span lang="ar">المشكلة</span></dt><dd><span lang="en">A small shop needs a phone app and a website, without paying for servers.</span><span lang="ar">محل صغير محتاج تطبيق موبايل وموقع، من غير ما يدفع تمن سيرفرات.</span></dd>
+<dt><span lang="en">What I built</span><span lang="ar">اللي بنيته</span></dt><dd><span lang="en">One codebase for Android, iOS and web, with an admin panel, coupons, Arabic and English. Orders are priced and stock is updated on the server, not on the customer's device.</span><span lang="ar">كود واحد للأندرويد وiOS والويب، ولوحة تحكم وكوبونات وعربي وإنجليزي. تسعير الأوردر وخصم المخزون بيحصلوا على السيرفر، مش على جهاز العميل.</span></dd>
+<dt><span lang="en">Where it stands</span><span lang="ar">وصل لفين</span></dt><dd><span lang="en">Web version is deployed. Runs on free plans.</span><span lang="ar">نسخة الويب منشورة، وشغال على خطط مجانية.</span></dd>
+</dl></div>
+<p class="actions"><button type="button" class="btn open-sheet" aria-haspopup="dialog"><span lang="en">The full story</span><span lang="ar">الحكاية كاملة</span></button><a class="btn ghost" href="https://onestock-store--anous.expo.app" target="_blank" rel="noopener"><span lang="en">Live site</span><span lang="ar">الموقع</span></a><a class="btn ghost" href="https://github.com/ANAS-2004-Cu/OneStock" target="_blank" rel="noopener"><span lang="en">Code</span><span lang="ar">الكود</span></a></p>
+</div>
+</article><article class="project" id="airbridge" data-reveal>
+<div class="stage"><figure class="shot desk"><img src="img/airbridge-d.webp" width="1280" height="800" alt="AirBridge transfer screen on desktop" loading="lazy" decoding="async"></figure><figure class="shot phone"><img src="img/airbridge-m.webp" width="600" height="1022" alt="AirBridge on a phone screen" loading="lazy" decoding="async"></figure></div>
+<div class="info">
+<h3 dir="ltr">AirBridge</h3>
+<p class="one"><span lang="en">Move a file between two devices with a short code. No sign-in.</span><span lang="ar">انقل ملف بين جهازين بكود قصير، من غير تسجيل دخول.</span></p>
+<ul class="chips" dir="ltr"><li>TypeScript</li><li>React</li><li>Vercel Functions</li><li>Redis</li><li>Web Crypto</li></ul>
+<div class="more"><dl>
+<dt><span lang="en">Problem</span><span lang="ar">المشكلة</span></dt><dd><span lang="en">Moving a file or a snippet between two devices usually means signing in somewhere.</span><span lang="ar">نقل ملف أو نص بين جهازين غالباً محتاج تسجيل دخول في مكان ما.</span></dd>
+<dt><span lang="en">What I built</span><span lang="ar">اللي بنيته</span></dt><dd><span lang="en">Transfer by short code, link or QR, up to 200 MB, with optional end-to-end encryption and self-destructing shares. It is one tool inside my web workspace.</span><span lang="ar">نقل بكود قصير أو لينك أو QR لحد 200 ميجا، وتشفير من الطرف للطرف لو حبيت، ومشاركة بتتمسح لوحدها. وهي أداة جوه مساحة الشغل بتاعتي.</span></dd>
+<dt><span lang="en">Where it stands</span><span lang="ar">وصل لفين</span></dt><dd><span lang="en">Live and free to try.</span><span lang="ar">شغال أونلاين وتقدر تجربه.</span></dd>
+</dl></div>
+<p class="actions"><button type="button" class="btn open-sheet" aria-haspopup="dialog"><span lang="en">The full story</span><span lang="ar">الحكاية كاملة</span></button><a class="btn ghost" href="https://anous-space.vercel.app/airbridge" target="_blank" rel="noopener"><span lang="en">Try it</span><span lang="ar">جربه</span></a><a class="btn ghost" href="https://github.com/ANAS-2004-Cu/ANOUS-SPACE" target="_blank" rel="noopener"><span lang="en">Code</span><span lang="ar">الكود</span></a></p>
+</div>
+</article><article class="project" id="plusaxis" data-reveal>
+<div class="stage"><figure class="shot desk solo"><img src="img/plusaxis-d.webp" width="1280" height="640" alt="PlusAxis shop screen with demo data" loading="lazy" decoding="async"></figure></div>
+<div class="info">
+<h3 dir="ltr">PlusAxis</h3>
+<p class="one"><span lang="en">A local-first core for shops and tutoring centres.</span><span lang="ar">نواة للمحلات والسناتر تشتغل محلياً حتى من غير نت.</span></p>
+<ul class="chips" dir="ltr"><li>TypeScript</li><li>Node.js</li><li>SQLite</li></ul>
+<div class="more"><dl>
+<dt><span lang="en">Problem</span><span lang="ar">المشكلة</span></dt><dd><span lang="en">Shops and tutoring centres lose money when the internet drops or records get edited.</span><span lang="ar">المحلات والسناتر بتخسر لما النت يقطع أو السجلات تتعدل.</span></dd>
+<dt><span lang="en">What I built</span><span lang="ar">اللي بنيته</span></dt><dd><span lang="en">A shared core that runs on a local machine with optional cloud sync. Entries are only added, never edited, and money is stored as integers.</span><span lang="ar">نواة مشتركة بتشتغل على جهاز في المكان، والمزامنة مع السحابة اختيارية. العمليات بتتضاف بس ومابتتعدلش، والفلوس أرقام صحيحة.</span></dd>
+<dt><span lang="en">Where it stands</span><span lang="ar">وصل لفين</span></dt><dd><span lang="en">In development. Covered by 28 passing tests.</span><span lang="ar">تحت التطوير. عليه 28 اختبار ناجحين.</span></dd>
+</dl></div>
+<p class="actions"><button type="button" class="btn open-sheet" aria-haspopup="dialog"><span lang="en">The full story</span><span lang="ar">الحكاية كاملة</span></button><a class="btn ghost" href="https://github.com/ANAS-2004-Cu/plusaxis-core" target="_blank" rel="noopener"><span lang="en">Code</span><span lang="ar">الكود</span></a></p>
+</div>
+</article><article class="project" id="wameed" data-reveal>
+<div class="stage"><div class="modules" dir="ltr" role="img" aria-label="Diagram: an assistant made of 16 modules, with safety checks kept apart from the AI agent"><div class="grid"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i></div><div class="pair"><b>AI agent</b><b class="safe">Safety checks</b></div></div></div>
+<div class="info">
+<h3 dir="ltr">WAMEED Vision</h3>
+<p class="one"><span lang="en">An offline Android assistant for blind and low-vision users.</span><span lang="ar">مساعد أندرويد أوفلاين للمكفوفين وضعاف البصر.</span></p>
+<ul class="chips" dir="ltr"><li>Kotlin</li><li>Android</li><li>On-device AI</li></ul>
+<div class="more"><dl>
+<dt><span lang="en">Problem</span><span lang="ar">المشكلة</span></dt><dd><span lang="en">Blind and low-vision users need help that works without internet.</span><span lang="ar">المكفوفين وضعاف البصر محتاجين مساعدة تشتغل من غير نت.</span></dd>
+<dt><span lang="en">What I built</span><span lang="ar">اللي بنيته</span></dt><dd><span lang="en">An offline Android assistant split into 16 modules, with safety checks separated from the AI agent.</span><span lang="ar">مساعد أندرويد أوفلاين متقسم 16 موديول، وفحوصات الأمان فيه منفصلة عن الـAI agent.</span></dd>
+<dt><span lang="en">Where it stands</span><span lang="ar">وصل لفين</span></dt><dd><span lang="en">In development.</span><span lang="ar">تحت التطوير.</span></dd>
+</dl></div>
+<p class="actions"><button type="button" class="btn open-sheet" aria-haspopup="dialog"><span lang="en">The full story</span><span lang="ar">الحكاية كاملة</span></button><a class="btn ghost" href="https://github.com/ANAS-2004-Cu/WAMEED-Vision" target="_blank" rel="noopener"><span lang="en">Code</span><span lang="ar">الكود</span></a></p>
+</div>
+</article>
+<div class="also" data-reveal>
+<h3><span lang="en">Also</span><span lang="ar">كمان</span></h3>
+<p><span lang="en">A browser extension with an admin dashboard for activation keys and usage credits (private code).</span><span lang="ar">إضافة متصفح بلوحة تحكم لمفاتيح التفعيل ورصيد الاستخدام (الكود خاص).</span></p>
+<p><a href="https://github.com/ANAS-2004-Cu/Azkari" target="_blank" rel="noopener">Azkari</a>: <span lang="en">an Arabic adhkar app in React Native, with other contributors.</span><span lang="ar">تطبيق أذكار عربي بـ React Native، مع مساهمين تانيين.</span></p>
+</div>
+</section>
+
+<section id="offline" class="section demo">
+<div class="say" data-reveal>
+<h2><span lang="en">Cut the internet. Keep selling.</span><span lang="ar">اقطع النت. وكمّل بيع.</span></h2>
+<p><span lang="en">A small simulation of how I like apps to behave: an order shows up the moment you tap, then syncs when the connection is back.</span><span lang="ar">محاكاة صغيرة للطريقة اللي بحب التطبيقات تشتغل بيها: الأوردر يظهر أول ما تدوس، ويتزامن لما النت يرجع.</span></p>
+</div>
+<div class="pos" data-reveal>
+<label class="net"><input type="checkbox" role="switch" id="online" checked><span class="knob" aria-hidden="true"></span><span><span lang="en">Internet</span><span lang="ar">النت</span></span></label>
+<button type="button" class="btn" id="order"><span lang="en">New order</span><span lang="ar">أوردر جديد</span></button>
+<p id="netstate" role="status"></p>
+<ol id="orders"></ol>
+<p class="empty"><span lang="en">No orders yet. Add one.</span><span lang="ar">لسه مفيش أوردرات. ضيف واحد.</span></p>
+</div>
+</section>
+
+<section id="skills" class="section">
 <h2><span lang="en">Skills</span><span lang="ar">المهارات</span></h2>
-<dl class="skills"><dt><span lang="en">Languages</span><span lang="ar">اللغات</span></dt><dd dir="ltr"><span>TypeScript</span><span>JavaScript</span><span>Kotlin</span><span>Java</span><span>Python</span><span>C++</span><span>SQL</span></dd><dt><span lang="en">Backend</span><span lang="ar">الباك إند</span></dt><dd dir="ltr"><span>Node.js</span><span>Express</span><span>REST APIs</span><span>Cloudflare Workers</span><span>Vercel Functions</span></dd><dt><span lang="en">Apps & web</span><span lang="ar">التطبيقات والويب</span></dt><dd dir="ltr"><span>React</span><span>React Native</span><span>Expo</span><span>Android</span></dd><dt><span lang="en">Data</span><span lang="ar">البيانات</span></dt><dd dir="ltr"><span>SQLite</span><span>Oracle</span><span>Firestore</span><span>Redis</span></dd></dl>
+<div class="skills"><div class="skill" data-reveal><h3><span lang="en">Languages</span><span lang="ar">اللغات</span></h3><ul class="chips" dir="ltr"><li>TypeScript</li><li>JavaScript</li><li>Kotlin</li><li>Java</li><li>Python</li><li>C++</li><li>SQL</li></ul></div><div class="skill" data-reveal><h3><span lang="en">Backend</span><span lang="ar">الباك إند</span></h3><ul class="chips" dir="ltr"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>Cloudflare Workers</li><li>Vercel Functions</li></ul></div><div class="skill" data-reveal><h3><span lang="en">Apps & web</span><span lang="ar">التطبيقات والويب</span></h3><ul class="chips" dir="ltr"><li>React</li><li>React Native</li><li>Expo</li><li>Android</li></ul></div><div class="skill" data-reveal><h3><span lang="en">Data</span><span lang="ar">البيانات</span></h3><ul class="chips" dir="ltr"><li>SQLite</li><li>Oracle</li><li>Firestore</li><li>Redis</li></ul></div></div>
+</section>
+
+<section id="contact" class="section contact">
+<h2><span lang="en">Have something that needs building?</span><span lang="ar">عندك حاجة محتاجة تتبني؟</span></h2>
+<p class="mail" dir="ltr"><a href="mailto:anslahga2@gmail.com">anslahga2@gmail.com</a></p>
+<p class="actions"><button type="button" class="btn magnet" id="copy"><span lang="en">Copy email</span><span lang="ar">انسخ الإيميل</span></button><a class="btn ghost magnet" href="https://github.com/ANAS-2004-Cu" target="_blank" rel="noopener">GitHub</a><a class="btn ghost magnet" href="https://linkedin.com/in/ans2004" target="_blank" rel="noopener">LinkedIn</a></p>
+<p id="copied" role="status"></p>
+</section>
 </main>
-<footer><a href="mailto:anslahga2@gmail.com">anslahga2@gmail.com</a></footer>
-<script>
-const h=document.documentElement,b=document.getElementById('lang');
-function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';try{localStorage.lang=l}catch(e){}}
-b.onclick=()=>set(h.lang==='ar'?'en':'ar');
-let s;try{s=localStorage.lang}catch(e){}
-if(new URLSearchParams(location.search).get('lang')==='ar'||s==='ar')set('ar');
-</script>
-</body></html>
+<dialog id="sheet" aria-labelledby="sheet-title">
+<div class="grab" aria-hidden="true"></div>
+<header><h2 id="sheet-title" dir="ltr"></h2><button type="button" id="close"><span lang="en">Close</span><span lang="ar">إغلاق</span></button></header>
+<div id="sheet-body"></div>
+</dialog>
+</body>
+</html>
