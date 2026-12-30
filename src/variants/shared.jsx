@@ -20,4 +20,4 @@ export function useSheet() {
   return [setOpen, <Sheet project={open} onClosed={() => setOpen(null)} />];
 }
 
-export const shot = (p) => asset(`img/${p.desk ? p.desk.src : 'space-ttt.webp'}`);
+export const shot = (p) => asset(`img/${p.desk ? p.desk.src : 'wameed.svg'}`);
