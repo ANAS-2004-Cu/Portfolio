@@ -1,12 +1,18 @@
 # Portfolio
 
-Static bilingual (English / Arabic) portfolio. No build step.
-
-- `index.html`, `style.css`, `app.js`: the whole site.
-- `img/`: screenshots of the real projects. `fonts/`: self-hosted Bricolage Grotesque and Readex Pro (OFL).
-
-Preview locally:
+Bilingual (English / Arabic) portfolio built with React, Vite and Motion.
 
 ```sh
-python3 -m http.server 8000
+npm ci
 ```
+
+```sh
+npm run dev
+```
+
+Content lives in `src/data.js`; screenshots and fonts (OFL) in `public/`.
+
+## Deploy
+
+Pushing to `main` builds and publishes to GitHub Pages (`.github/workflows/deploy.yml`).
+One-time setting: repository Settings, Pages, Source: **GitHub Actions**.
