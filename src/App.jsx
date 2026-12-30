@@ -15,6 +15,9 @@ const variants = {
   editorial: lazy(() => import('./variants/Editorial.jsx')),
   bento: lazy(() => import('./variants/Bento.jsx')),
   brutal: lazy(() => import('./variants/Brutal.jsx')),
+  mix: lazy(() => import('./variants/Mix.jsx')),
+  sidebar: lazy(() => import('./variants/Sidebar.jsx')),
+  terminal: lazy(() => import('./variants/Terminal.jsx')),
 };
 const style = new URLSearchParams(location.search).get('style');
 const Variant = Object.hasOwn(variants, style) ? variants[style] : null;
@@ -31,21 +34,23 @@ export default function App() {
   const [lang, setLang] = useState(() =>
     new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : read('lang') || 'en');
   const [theme, setTheme] = useState(() =>
-    read('theme') || 'dark');
+    new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : read('theme') || 'dark');
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
-  useEffect(() => { document.documentElement.dataset.theme = Variant ? 'light' : theme; }, [theme]);
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
   const toggleLang = () => { const v = lang === 'ar' ? 'en' : 'ar'; setLang(v); write('lang', v); };
+
+  const toggleTheme = () => { const v = theme === 'dark' ? 'light' : 'dark'; setTheme(v); write('theme', v); };
 
   if (Variant) {
     return (
       <Lang.Provider value={lang}>
         <MotionConfig reducedMotion="user">
-          <Suspense fallback={null}><Variant onLang={toggleLang} /></Suspense>
+          <Suspense fallback={null}><Variant theme={theme} onTheme={toggleTheme} onLang={toggleLang} /></Suspense>
         </MotionConfig>
       </Lang.Provider>
     );
@@ -58,7 +63,7 @@ export default function App() {
         <Cursor />
         <Nav
           theme={theme}
-          onTheme={() => { const v = theme === 'dark' ? 'light' : 'dark'; setTheme(v); write('theme', v); }}
+          onTheme={toggleTheme}
           onLang={toggleLang}
         />
         <main>

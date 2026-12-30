@@ -11,13 +11,13 @@ const stickers = [
   ['SQL', 84, 62, -10, '#ffd33d'], ['Expo', 70, 84, 6, '#ff9d5c'], ['TypeScript', 22, 88, -5, '#7ee787'],
 ];
 
-export default function Brutal({ onLang }) {
+export default function Brutal(props) {
   const t = useT();
   const area = useRef(null);
   const [open, sheet] = useSheet();
   return (
     <>
-      <Bar onLang={onLang} />
+      <Bar {...props} />
       <main>
         <section id="home" ref={area} className="br-hero">
           {stickers.map(([name, x, y, r, c], i) => (
