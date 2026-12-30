@@ -1,0 +1,23 @@
+:root{--bg:#faf9f6;--fg:#1b1b1e;--mute:#62626b;--card:#fff;--line:#e4e2dc;--accent:#b4471f}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--fg:#eceae6;--mute:#a3a1a8;--card:#1a1a1e;--line:#2c2c33;--accent:#e8825a}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,"Segoe UI",Tahoma,sans-serif}
+html[lang=en] span[lang=ar],html[lang=ar] span[lang=en]{display:none}
+header,main,footer{max-width:760px;margin:auto;padding:0 20px}
+header{padding-top:28px}
+button{display:block;margin-inline-start:auto;background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+h1{font-size:2.6rem;line-height:1.2;margin:32px 0 8px}
+.lead{font-size:1.3rem;margin-bottom:8px}
+header p:not(.lead),.tags,dt,footer{color:var(--mute)}
+a{color:var(--accent)}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
+h2{margin:56px 0 18px;font-size:1.4rem}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:24px}
+article img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.body{padding:22px}
+.tags{font-size:.85rem;text-align:start}
+html[dir=rtl] .tags,html[dir=rtl] .skills dd{text-align:right}
+dt{font-size:.8rem;font-weight:700;margin-top:14px}
+ul{padding-inline-start:20px}
+.skills dd{margin:0}
+footer{padding-block:48px;font-size:.9rem}
