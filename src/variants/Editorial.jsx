@@ -7,7 +7,7 @@ import { Contact } from '../components/More.jsx';
 import { Bar, shot, useSheet } from './shared.jsx';
 import './editorial.css';
 
-export default function Editorial({ onLang }) {
+export default function Editorial(props) {
   const t = useT();
   const [open, sheet] = useSheet();
   const [hover, setHover] = useState(null);
@@ -16,7 +16,7 @@ export default function Editorial({ onLang }) {
 
   return (
     <>
-      <Bar onLang={onLang} />
+      <Bar {...props} />
       <main>
         <section id="home" className="wrap ed-hero">
           <h1>

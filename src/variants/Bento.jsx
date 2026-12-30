@@ -5,7 +5,7 @@ import { external, spot } from '../components/ui.jsx';
 import { Bar, shot, useSheet } from './shared.jsx';
 import './bento.css';
 
-const Box = ({ className, i = 0, as = 'div', children, ...props }) => {
+export const Box = ({ className, i = 0, as = 'div', children, ...props }) => {
   const Tag = motion[as];
   return (
     <Tag
@@ -18,12 +18,23 @@ const Box = ({ className, i = 0, as = 'div', children, ...props }) => {
   );
 };
 
-export default function Bento({ onLang }) {
+export function ProjectBox({ p, i, onOpen, id }) {
+  const t = useT();
+  return (
+    <Box as="button" type="button" id={id} i={i} className={`work w${i}`} style={{ '--tone': p.tone }} onClick={() => onOpen(p)}>
+      <strong dir="ltr">{p.name}</strong>
+      <span>{t(p.one)}</span>
+      <img src={shot(p)} alt="" loading="lazy" />
+    </Box>
+  );
+}
+
+export default function Bento(props) {
   const t = useT();
   const [open, sheet] = useSheet();
   return (
     <>
-      <Bar onLang={onLang} />
+      <Bar {...props} />
       <main className="wrap bn">
         <Box className="hello" i={0} id="home">
           <p className="open">{t('Open to internships, jobs and freelance', 'متاح للتدريب والشغل والفريلانس')}</p>
@@ -35,13 +46,7 @@ export default function Bento({ onLang }) {
         <Box className="stack-box" i={3}>
           <div dir="ltr">{skills.flatMap(([, l]) => l).map((x) => <span key={x}>{x}</span>)}</div>
         </Box>
-        {projects.map((p, i) => (
-          <Box as="button" type="button" key={p.id} id={i ? undefined : 'work'} i={i} className={`work w${i}`} style={{ '--tone': p.tone }} onClick={() => open(p)}>
-            <strong dir="ltr">{p.name}</strong>
-            <span>{t(p.one)}</span>
-            <img src={shot(p)} alt="" loading="lazy" />
-          </Box>
-        ))}
+        {projects.map((p, i) => <ProjectBox key={p.id} id={i ? undefined : 'work'} p={p} i={i} onOpen={open} />)}
         <Box className="talk" id="contact">
           <h2>{t('Let’s build something', 'يلا نبني حاجة')}</h2>
           <p><a className="btn" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
