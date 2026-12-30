@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { spring, useT } from '../i18n.js';
-import { profile } from '../data.js';
+import { spring, useT } from '../i18n';
+import type { Pair } from '../types';
+import { profile } from '../data';
 
-const links = [
+export type Theme = 'light' | 'dark';
+
+const links: [id: string, label: Pair][] = [
   ['about', ['About', 'عني']],
   ['work', ['Work', 'الشغل']],
   ['offline', ['Demo', 'تجربة']],
@@ -11,7 +14,13 @@ const links = [
   ['contact', ['Contact', 'تواصل']],
 ];
 
-export default function Nav({ theme, onTheme, onLang }) {
+interface NavProps {
+  theme: Theme;
+  onTheme: () => void;
+  onLang: () => void;
+}
+
+export default function Nav({ theme, onTheme, onLang }: NavProps) {
   const t = useT();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
@@ -22,7 +31,7 @@ export default function Nav({ theme, onTheme, onLang }) {
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    ['home', ...links.map(([id]) => id)].forEach((id) => io.observe(document.getElementById(id)));
+    ['home', ...links.map(([id]) => id)].forEach((id) => io.observe(document.getElementById(id)!));
     return () => io.disconnect();
   }, []);
 

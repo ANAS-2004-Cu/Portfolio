@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { spring, useT } from '../i18n.js';
-import { profile, skills } from '../data.js';
-import { Magnet, Reveal, external, spot } from './ui.jsx';
+import { spring, useT } from '../i18n';
+import { profile, skills } from '../data';
+import { Magnet, Reveal, external, spot } from './ui';
 
 export function Skills() {
   const t = useT();
@@ -30,7 +30,7 @@ export function Skills() {
 
 export function Contact() {
   const t = useT();
-  const [state, setState] = useState('');
+  const [state, setState] = useState<'' | 'ok' | 'fail'>('');
   const timer = useRef(0);
 
   // Confirm at once, roll back if the clipboard refuses.
@@ -39,7 +39,7 @@ export function Contact() {
     setState('ok');
     try {
       await navigator.clipboard.writeText(profile.email);
-      timer.current = setTimeout(() => setState(''), 2500);
+      timer.current = window.setTimeout(() => setState(''), 2500);
     } catch {
       setState('fail');
     }

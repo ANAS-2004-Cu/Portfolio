@@ -2,7 +2,9 @@
 // Every piece of content on the site is in this file.
 // Each sentence is written twice: ['English', 'عربي'].
 
-export const profile = {
+import type { About, CrewSettings, Note, Pair, Profile, Project, Shot } from './types';
+
+export const profile: Profile = {
   name: ['Anas Gamal', 'أنس جمال'],
   email: 'anslahga2@gmail.com',
   github: 'https://github.com/ANAS-2004-Cu',
@@ -19,7 +21,7 @@ export const profile = {
   ],
 };
 
-export const about = {
+export const about: About = {
   big: ['I’m a Computer Science student at Cairo University who likes shipping things people can actually open and use.', 'طالب علوم حاسب في جامعة القاهرة، وبحب أطلع حاجات الناس تقدر تفتحها وتستخدمها فعلاً.'],
   small: ['Class of 2027. Based in Cairo.', 'دفعة 2027. من القاهرة.'],
   // The two rings of technologies that turn
@@ -35,29 +37,29 @@ export const about = {
 };
 
 // Cursor Crew: 'first-visit' (مرة في أول زيارة) | 'always' (كل مرة) | 'off' (مقفول)
-export const crew = {
+export const crew: CrewSettings = {
   play: 'first-visit',
   names: ['Anas', 'React', 'Node', 'SQL', 'Redis', 'Expo', 'Kotlin', 'Java', 'Express', 'Firebase', 'SQLite', 'Python'],
 };
 
 // The tilted wall of screenshots on the first screen: files from public/img/
-export const wall = [
+export const wall: string[][] = [
   ['onestock-d.webp', 'space-d.webp', 'plusaxis-d.webp', 'space-mail.webp', 'airbridge-d.webp'],
   ['space-pad.webp', 'onestock-cats.webp', 'airbridge-d.webp', 'space-ttt.webp', 'onestock-d.webp'],
   ['plusaxis-d.webp', 'space-mail.webp', 'onestock-cats.webp', 'space-d.webp', 'space-pad.webp'],
 ];
 
 // Short mentions under the projects
-export const also = [
+export const also: Note[] = [
   { text: ['A browser extension with an admin dashboard for activation keys and usage credits (private code).', 'إضافة متصفح بلوحة تحكم لمفاتيح التفعيل ورصيد الاستخدام (الكود خاص).'] },
   { name: 'Azkari', href: 'https://github.com/ANAS-2004-Cu/Azkari', text: ['an Arabic adhkar app in React Native, with other contributors.', 'تطبيق أذكار عربي بـ React Native، مع مساهمين تانيين.'] },
 ];
 
-const desk = (src, alt, h = 800) => ({ src, alt, w: 1280, h });
-const phone = (src, alt) => ({ src, alt, w: 600, h: 1022 });
-const code = (repo) => ({ label: ['Code', 'الكود'], href: `${profile.github}/${repo}` });
+const desk = (src: string, alt: string, h = 800): Shot => ({ src, alt, w: 1280, h });
+const phone = (src: string, alt: string): Shot => ({ src, alt, w: 600, h: 1022 });
+const code = (repo: string) => ({ label: ['Code', 'الكود'] as Pair, href: `${profile.github}/${repo}` });
 
-export const projects = [
+export const projects: Project[] = [
   {
     id: 'onestock', name: 'OneStock', tone: '#22b8e0',
     desk: desk('onestock-d.webp', 'OneStock web store home page'),
@@ -81,6 +83,17 @@ export const projects = [
     links: [{ label: ['Try it', 'جربه'], href: 'https://anous-space.vercel.app/airbridge' }, code('ANOUS-SPACE')],
   },
   {
+    id: 'anous-space', name: 'ANOUS-SPACE', tone: '#8b5cf6',
+    desk: desk('space-d.webp', 'ANOUS-SPACE home screen with its tools and games'),
+    phone: phone('space-m.webp', 'ANOUS-SPACE on a phone screen'),
+    one: ['A collection of simple tools and games in one place.', 'مجمّع أدوات بسيطة وألعاب في مكان واحد.'],
+    tags: ['TypeScript', 'React', 'Vite', 'Vercel'],
+    problem: ['Small everyday tasks end up scattered across many sites full of sign-ups.', 'الحاجات الصغيرة اليومية بتتوزع على مواقع كتير وكلها عايزة تسجيل.'],
+    built: ['One workspace with file transfer, disposable email, a scratchpad and small games such as Tic-Tac-Toe and Bank El Haz. Arabic and English, keyboard friendly.', 'مساحة واحدة فيها نقل ملفات وبريد مؤقت ومفكرة وألعاب خفيفة زي إكس أو وبنك الحظ. عربي وإنجليزي، وسهلة بالكيبورد.'],
+    status: ['Live and free to use.', 'شغال ومجاني.'],
+    links: [{ label: ['Open it', 'افتحه'], href: 'https://anous-space.vercel.app' }, code('ANOUS-SPACE')],
+  },
+  {
     id: 'plusaxis', name: 'PlusAxis', tone: '#ff4d6a',
     desk: desk('plusaxis-d.webp', 'PlusAxis shop screen with demo data', 640),
     one: ['A local-first core for shops and tutoring centres.', 'نواة للمحلات والسناتر تشتغل محلياً حتى من غير نت.'],
@@ -102,7 +115,7 @@ export const projects = [
   },
 ];
 
-export const skills = [
+export const skills: [Pair, string[]][] = [
   [['Languages', 'اللغات'], ['TypeScript', 'JavaScript', 'Kotlin', 'Java', 'Python', 'C++', 'SQL']],
   [['Backend', 'الباك إند'], ['Node.js', 'Express', 'REST APIs', 'Cloudflare Workers', 'Vercel Functions']],
   [['Apps & web', 'التطبيقات والويب'], ['React', 'React Native', 'Expo', 'Android']],

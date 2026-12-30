@@ -1,21 +1,25 @@
 import { useEffect, useRef } from 'react';
+import type { Theme } from './Nav';
+
+interface Point { x: number; y: number }
+interface Dot extends Point { vx: number; vy: number; r: number }
 
 // Drifting points that link up near each other and near the mouse.
-export default function Backdrop({ theme }) {
-  const ref = useRef(null);
+export default function Backdrop({ theme }: { theme: Theme }) {
+  const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas.getContext('2d');
+    const canvas = ref.current!;
+    const ctx = canvas.getContext('2d')!;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ink = theme === 'dark' ? '190,210,255' : '40,50,90';
     const mouse = { x: -999, y: -999 };
-    let dots = [];
+    let dots: Dot[] = [];
     let frame = 0;
     let w = 0;
     let h = 0;
 
-    function size() {
+    const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = innerWidth;
       h = innerHeight;
@@ -27,9 +31,9 @@ export default function Backdrop({ theme }) {
         vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28,
         r: Math.random() * 1.6 + 0.4,
       }));
-    }
+    };
 
-    function line(a, b, max, alpha) {
+    const line = (a: Point, b: Point, max: number, alpha: number) => {
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (d > max) return;
       ctx.strokeStyle = `rgba(${ink},${(1 - d / max) * alpha})`;
@@ -37,9 +41,9 @@ export default function Backdrop({ theme }) {
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
-    }
+    };
 
-    function draw() {
+    const draw = () => {
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = `rgba(${ink},.55)`;
       dots.forEach((d, i) => {
@@ -54,9 +58,9 @@ export default function Backdrop({ theme }) {
         line(d, mouse, 190, 0.55);
       });
       if (!calm) frame = requestAnimationFrame(draw);
-    }
+    };
 
-    const move = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; };
+    const move = (e: PointerEvent) => { mouse.x = e.clientX; mouse.y = e.clientY; };
     const resize = () => { cancelAnimationFrame(frame); size(); draw(); };
     size();
     draw();

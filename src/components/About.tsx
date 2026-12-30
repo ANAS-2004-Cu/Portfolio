@@ -1,6 +1,7 @@
-import { asset, useT } from '../i18n.js';
-import { about, profile } from '../data.js';
-import { Reveal, spot } from './ui.jsx';
+import type { CSSProperties } from 'react';
+import { asset, useT } from '../i18n';
+import { about, profile } from '../data';
+import { Reveal, spot } from './ui';
 
 export default function About() {
   const t = useT();
@@ -20,7 +21,7 @@ export default function About() {
             <b>{'</>'}</b>
             {about.rings.map((ring, r) => (
               <ul key={r} className={`ring r${r}`}>
-                {ring.map((x, i) => <li key={x} style={{ '--a': `${(360 / ring.length) * i}deg` }}><span>{x}</span></li>)}
+                {ring.map((x, i) => <li key={x} style={{ '--a': `${(360 / ring.length) * i}deg` } as CSSProperties}><span>{x}</span></li>)}
               </ul>
             ))}
           </div>

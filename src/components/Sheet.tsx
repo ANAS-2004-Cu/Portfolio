@@ -1,21 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useDragControls } from 'motion/react';
-import { spring, useT } from '../i18n.js';
-import { external } from './ui.jsx';
+import { spring, useT } from '../i18n';
+import { external } from './ui';
+import type { Project } from '../types';
 
 // Bottom sheet on phones, centred panel on desktop. <dialog> keeps focus inside.
-export default function Sheet({ project, onClosed }) {
+export default function Sheet({ project, onClosed }: { project: Project | null; onClosed: () => void }) {
   const t = useT();
-  const dialog = useRef(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const drag = useDragControls();
   const [shown, setShown] = useState(false);
   const [phone, setPhone] = useState(false);
   const close = () => setShown(false);
 
   useEffect(() => {
-    if (!project) return;
+    const el = dialog.current;
+    if (!project || !el) return;
     setPhone(matchMedia('(max-width: 700px)').matches);
-    if (!dialog.current.open) dialog.current.showModal();
+    if (!el.open) el.showModal();
     setShown(true);
   }, [project]);
 
@@ -27,7 +29,7 @@ export default function Sheet({ project, onClosed }) {
       onCancel={(e) => { e.preventDefault(); close(); }}
       onClick={(e) => e.target === dialog.current && close()}
     >
-      <AnimatePresence onExitComplete={() => { dialog.current.close(); onClosed(); }}>
+      <AnimatePresence onExitComplete={() => { dialog.current?.close(); onClosed(); }}>
         {shown && project && (
           <motion.div
             className="panel" initial={hidden} animate={{ y: 0, opacity: 1, scale: 1 }} exit={hidden}

@@ -2,10 +2,13 @@
   "name": "portfolio",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "vite",
-    "check": "node scripts/check.js",
-    "build": "node scripts/check.js && vite build",
+    "check": "node scripts/check.ts && tsc --noEmit",
+    "build": "node scripts/check.ts && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -15,7 +18,11 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "~5.9",
     "vite": "^8.4.6"
   }
 }

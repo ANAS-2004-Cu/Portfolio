@@ -1,8 +1,8 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // The CSP is added to the built page only: the dev server needs inline scripts.
-const csp = {
+const csp: Plugin = {
   name: 'csp',
   apply: 'build',
   transformIndexHtml: () => [{

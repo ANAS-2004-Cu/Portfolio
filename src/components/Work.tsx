@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
+import type { Project } from '../types';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { soft, useT } from '../i18n.js';
-import { also, projects } from '../data.js';
-import { Magnet, Reveal, Shot, external, spot } from './ui.jsx';
-import Sheet from './Sheet.jsx';
+import { soft, useT } from '../i18n';
+import { also, projects } from '../data';
+import { Magnet, Reveal, Shot, external, spot } from './ui';
+import Sheet from './Sheet';
 
 function Modules() {
   return (
@@ -21,8 +22,8 @@ function Modules() {
   );
 }
 
-function Stage({ p }) {
-  const ref = useRef(null);
+function Stage({ p }: { p: Project }) {
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useReducedMotion();
   const mx = useSpring(useMotionValue(0), soft);
   const my = useSpring(useMotionValue(0), soft);
@@ -36,7 +37,7 @@ function Stage({ p }) {
       ref={ref} className="stage"
       onPointerMove={(e) => {
         if (calm || e.pointerType !== 'mouse') return;
-        const r = ref.current.getBoundingClientRect();
+        const r = e.currentTarget.getBoundingClientRect();
         mx.set((e.clientX - r.left) / r.width - 0.5);
         my.set((e.clientY - r.top) / r.height - 0.5);
       }}
@@ -57,9 +58,9 @@ function Stage({ p }) {
 }
 
 // Each project is a full-width scene: the screenshot grows into place as it arrives.
-function Scene({ p, onOpen }) {
+function Scene({ p, onOpen }: { p: Project; onOpen: (p: Project) => void }) {
   const t = useT();
-  const ref = useRef(null);
+  const ref = useRef<HTMLElement>(null);
   const calm = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 20%'] });
   const grow = useSpring(scrollYProgress, { stiffness: 100, damping: 24 });
@@ -67,7 +68,7 @@ function Scene({ p, onOpen }) {
   const rotateX = useTransform(grow, [0, 1], [calm ? 0 : 22, 0]);
 
   return (
-    <article id={p.id} ref={ref} className="project" style={{ '--tone': p.tone }} {...spot}>
+    <article id={p.id} ref={ref} className="project" style={{ '--tone': p.tone } as CSSProperties} {...spot}>
       <Reveal className="info">
         <h3 dir="ltr">{p.name}</h3>
         <div>
@@ -88,7 +89,7 @@ function Scene({ p, onOpen }) {
 
 export default function Work() {
   const t = useT();
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState<Project | null>(null);
 
   return (
     <section id="work" className="wrap section">

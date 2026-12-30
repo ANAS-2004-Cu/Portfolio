@@ -6,7 +6,7 @@
 
 ![The first screen of the site](docs/preview.jpg)
 
-My personal site: a space-themed, bilingual (English / Arabic) portfolio where a crew of named cursors builds the page in front of the visitor.
+My personal site: a space-themed, bilingual (English / Arabic) portfolio written in TypeScript, where a crew of named cursors builds the page in front of the visitor.
 
 ## Features
 
@@ -31,7 +31,7 @@ npm run dev
 
 ## Edit the content
 
-Everything written on the site is in [`src/data.js`](src/data.js), and images are in [`public/img/`](public/img).
+Everything written on the site is in [`src/data.ts`](src/data.ts), and images are in [`public/img/`](public/img).
 
 **[دليل التعديل بالعربي: إضافة وتعديل ومسح المشاريع والبيانات والصور](docs/GUIDE.ar.md)**
 
@@ -50,7 +50,8 @@ One-time setting: repository **Settings → Pages → Source: GitHub Actions**.
 
 | Path | What is in it |
 | --- | --- |
-| `src/data.js` | All content |
+| `src/data.ts` | All content |
+| `src/types.ts` | The shape of that content |
 | `src/components/` | One file per part of the page |
 | `src/styles.css` | Colors, layout, animations |
 | `public/img/` | Photo and screenshots |

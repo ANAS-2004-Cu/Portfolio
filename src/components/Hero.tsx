@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { asset, soft, spring, useT } from '../i18n.js';
-import { profile, wall } from '../data.js';
-import { Magnet } from './ui.jsx';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from 'motion/react';
+import { asset, soft, spring, useT } from '../i18n';
+import { profile, wall } from '../data';
+import { Magnet } from './ui';
 
-const list = { show: { transition: { staggerChildren: 0.1 } } };
-const item = { hide: { opacity: 0, y: 30, filter: 'blur(10px)' }, show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: soft } };
-const word = { hide: { y: '115%', rotate: 8 }, show: { y: 0, rotate: 0, transition: spring } };
+const list: Variants = { show: { transition: { staggerChildren: 0.1 } } };
+const item: Variants = { hide: { opacity: 0, y: 30, filter: 'blur(10px)' }, show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: soft } };
+const word: Variants = { hide: { y: '115%', rotate: 8 }, show: { y: 0, rotate: 0, transition: spring } };
 
 const { roles } = profile;
 
@@ -37,7 +37,7 @@ function Typed() {
 
 // A tilted wall of the real projects that lays flat as you scroll into it.
 export function Wall() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const calm = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });

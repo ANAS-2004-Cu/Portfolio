@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { spring, useT } from '../i18n.js';
-import { Magnet, Reveal } from './ui.jsx';
+import { spring, useT } from '../i18n';
+import { Magnet, Reveal } from './ui';
 
 // Optimistic UI: the order is on screen before it is "saved".
+interface Order { n: number; saved: boolean }
+
 export default function Demo() {
   const t = useT();
   const [online, setOnline] = useState(true);
-  const [orders, setOrders] = useState([]);
+  const [orders, setOrders] = useState<Order[]>([]);
   const next = useRef(1);
   const waiting = orders.filter((o) => !o.saved).length;
 

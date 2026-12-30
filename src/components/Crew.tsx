@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { useT } from '../i18n.js';
-import { crew as settings } from '../data.js';
+import { useT } from '../i18n';
+import { crew as settings } from '../data';
+import type { Lang } from '../types';
 
 const forced = new URLSearchParams(location.search).has('crew');
 
-function firstVisit() {
+function firstVisit(): boolean {
   try { return !sessionStorage.getItem('crew'); } catch { return true; }
 }
 
 // A crew of named cursors "builds" the page in front of the visitor.
-export default function Crew({ lang }) {
+export default function Crew({ lang }: { lang: Lang }) {
   const t = useT();
-  const run = useRef(null);
+  const run = useRef<ReturnType<typeof import('cursor-crew').crew> | null>(null);
   const [turn, setTurn] = useState(() => (forced || settings.play === 'always' || firstVisit() ? 1 : 0));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const off = calm || (settings.play === 'off' && !forced);

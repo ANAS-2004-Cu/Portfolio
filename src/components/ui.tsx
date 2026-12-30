@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'motion/react';
-import { asset, soft, spring } from '../i18n.js';
+import { useState, type PointerEvent } from 'react';
+import { motion, useMotionValue, useSpring, type HTMLMotionProps } from 'motion/react';
+import type { Shot as ShotData } from '../types';
+import { asset, soft, spring } from '../i18n';
 
 // Screenshot with a skeleton shimmer until it arrives.
-export function Shot({ src, alt, w, h, className = '', eager }) {
+export function Shot({ src, alt, w, h, className = '', eager }: ShotData & { className?: string; eager?: boolean }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <figure className={`shot ${loaded ? 'loaded' : ''} ${className}`}>
@@ -18,13 +19,18 @@ export function Shot({ src, alt, w, h, className = '', eager }) {
 }
 
 // A button or link that leans toward the mouse and springs back.
-export function Magnet({ as = 'a', className = '', children, ...props }) {
+type MagnetProps =
+  | ({ as?: 'a' } & HTMLMotionProps<'a'>)
+  | ({ as: 'button' } & HTMLMotionProps<'button'>);
+
+export function Magnet({ as = 'a', className = '', children, ...props }: MagnetProps) {
   const x = useSpring(useMotionValue(0), spring);
   const y = useSpring(useMotionValue(0), spring);
-  const Tag = motion[as];
+  // Both tags take the props their branch of MagnetProps allows.
+  const Tag = motion[as] as typeof motion.a;
   return (
     <Tag
-      {...props} className={`btn ${className}`} style={{ x, y }} whileTap={{ scale: 0.95 }}
+      {...(props as HTMLMotionProps<'a'>)} className={`btn ${className}`} style={{ x, y }} whileTap={{ scale: 0.95 }}
       onPointerMove={(e) => {
         if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const r = e.currentTarget.getBoundingClientRect();
@@ -38,7 +44,7 @@ export function Magnet({ as = 'a', className = '', children, ...props }) {
   );
 }
 
-export function Reveal({ children, delay = 0, ...props }) {
+export function Reveal({ children, delay = 0, ...props }: HTMLMotionProps<'div'> & { delay?: number }) {
   return (
     <motion.div
       {...props}
@@ -51,11 +57,11 @@ export function Reveal({ children, delay = 0, ...props }) {
   );
 }
 
-export const external = { target: '_blank', rel: 'noopener noreferrer' };
+export const external = { target: '_blank' as const, rel: 'noopener noreferrer' };
 
 // Cards light up around the pointer.
 export const spot = {
-  onPointerMove: (e) => {
+  onPointerMove: (e: PointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
     e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);

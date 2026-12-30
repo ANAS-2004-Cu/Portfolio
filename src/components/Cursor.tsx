@@ -9,10 +9,10 @@ export default function Cursor() {
 
   useEffect(() => {
     if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
-    const move = (e) => {
+    const move = (e: PointerEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
-      setBig(!!e.target.closest?.('a,button'));
+      setBig(e.target instanceof Element && !!e.target.closest('a,button'));
     };
     addEventListener('pointermove', move, { passive: true });
     return () => removeEventListener('pointermove', move);
