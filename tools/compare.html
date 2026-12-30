@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قارن بين الأشكال</title>
+<meta name="claude:search" content="Compare portfolio designs side by side. Each pane is a live, interactive version; switch light or dark, language, desktop or phone size, and mark a winner.">
+<style>
+:root{--bg:#0f1012;--fg:#f2f2f0;--mute:#a7a9ad;--card:#1a1c20;--line:#ffffff24;--hi:#ffd33d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+h1{font-size:1.05rem;margin:0;margin-inline-end:auto}
+button,select,a.open{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true]{background:var(--hi);color:#111}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.bar select{flex:1;min-width:150px}
+.note{margin:0 0 8px;color:var(--mute);min-height:1.6em}
+.stage{position:relative;overflow:hidden;background:#000;border:2px solid var(--line);border-radius:12px;margin-inline:auto;direction:ltr}
+.win .stage{border-color:var(--hi)}
+iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.list{padding:0 12px 24px}
+table{width:100%;border-collapse:collapse}
+td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
+</style>
+</head>
+<body>
+<header>
+  <h1>اللي عجبك: قارن واختار</h1>
+  <button type="button" id="play">▶ شغّل الحركة في الاتنين</button>
+  <button type="button" id="size">📱 مقاس موبايل</button>
+  <button type="button" id="theme">☀️ فاتح</button>
+  <button type="button" id="lang">عربي</button>
+</header>
+<main></main>
+<section class="list"><table></table></section>
+<script>
+const looks = [
+  ['space', 1, 'الفضاء', 'سما متحركة وحيطة مشاريع 3D'],
+  ['cinema', 9, 'سينما', 'اسمك بيكبر، والمشاريع بتعدي بالعرض'],
+  ['orbit', 10, 'كوكب 3D', 'كرة مهارات ومشاريع في دايرة'],
+  ['fusion', 11, 'دمج 1 و9 و10', 'التلاتة في صفحة واحدة'],
+  ['tunnel', 12, 'النفق', 'بتطير جوه المشاريع'],
+  ['galaxy', 13, 'المجرة', 'مشاريعك كواكب حوالين صورتك'],
+  ['deck', 14, 'الكروت', 'كروت بتتكدس مع السكرول'],
+  ['portrait', 15, 'الصورة الكبيرة (58)', 'صورتك كبيرة واسم ضخم ماشي'],
+];
+const state = { a: 'fusion', b: 'portrait', theme: 'dark', lang: 'en', phone: false, win: null };
+try { state.win = localStorage.getItem('winner'); } catch {}
+const $ = (s) => document.querySelector(s);
+const info = (id) => looks.find((l) => l[0] === id);
+const main = $('main');
+for (const side of ['a', 'b']) {
+  const pane = document.createElement('article');
+  pane.dataset.side = side;
+  pane.innerHTML = '<div class="bar"><select aria-label="اختار الشكل">' + looks.map((l) => `<option value="${l[0]}">${l[1]}. ${l[2]}</option>`).join('') +
+    '</select><button type="button" class="pick">♡ ده الأحلى</button><a class="open">افتحه لوحده</a></div><p class="note"></p><div class="stage"></div>';
+  main.append(pane);
+  pane.querySelector('select').value = state[side];
+  pane.querySelector('select').onchange = (e) => { state[side] = e.target.value; load(pane); };
+  pane.querySelector('.pick').onclick = () => {
+    state.win = state[side];
+    try { localStorage.setItem('winner', state.win); } catch {}
+    mark();
+  };
+}
+function fit(pane) {
+  const stage = pane.querySelector('.stage');
+  const frame = stage.querySelector('iframe');
+  const [w, h] = state.phone ? [390, 780] : [1280, 800];
+  const room = pane.clientWidth;
+  const scale = Math.min(1, room / w, state.phone ? (innerHeight * 0.8) / h : 1);
+  stage.style.width = `${w * scale}px`;
+  stage.style.height = `${h * scale}px`;
+  Object.assign(frame.style, { width: `${w}px`, height: `${h}px`, transform: `scale(${scale})` });
+}
+function load(pane) {
+  const id = state[pane.dataset.side];
+  const hash = `#style=${id}&theme=${state.theme}&lang=${state.lang}`;
+  const frame = document.createElement('iframe');
+  frame.title = info(id)[2];
+  frame.src = `app.html${hash}&embed=1`;
+  pane.querySelector('.stage').replaceChildren(frame);
+  pane.querySelector('.open').href = `app.html${hash}`;
+  pane.querySelector('.note').textContent = info(id)[3];
+  fit(pane);
+  mark();
+}
+function mark() {
+  for (const pane of main.children) {
+    const on = state.win === state[pane.dataset.side];
+    pane.classList.toggle('win', on);
+    const b = pane.querySelector('.pick');
+    b.setAttribute('aria-pressed', on);
+    b.textContent = on ? '♥ اخترت ده' : '♡ ده الأحلى';
+  }
+  const w = state.win && info(state.win);
+  $('h1').textContent = w ? `اختيارك: ${w[1]}. ${w[2]}` : 'اللي عجبك: قارن واختار';
+}
+const reload = () => [...main.children].forEach(load);
+$('#theme').onclick = (e) => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; e.target.textContent = state.theme === 'dark' ? '☀️ فاتح' : '🌙 غامق'; reload(); };
+$('#lang').onclick = (e) => { state.lang = state.lang === 'en' ? 'ar' : 'en'; e.target.textContent = state.lang === 'en' ? 'عربي' : 'English'; reload(); };
+$('#size').onclick = (e) => { state.phone = !state.phone; e.target.textContent = state.phone ? '🖥️ مقاس كمبيوتر' : '📱 مقاس موبايل'; [...main.children].forEach(fit); };
+$('#play').onclick = () => document.querySelectorAll('iframe').forEach((f) => f.contentWindow.postMessage('tour', '*'));
+addEventListener('resize', () => [...main.children].forEach(fit));
+$('table').innerHTML = looks.map((l) => `<tr><td><b>${l[1]}. ${l[2]}</b></td><td>${l[3]}</td></tr>`).join('');
+reload();
+</script>
+</body>
+</html>
