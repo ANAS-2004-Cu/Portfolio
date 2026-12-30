@@ -6,13 +6,14 @@ import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import Backdrop from './components/Backdrop.jsx';
 import Cursor from './components/Cursor.jsx';
+import Crew from './components/Crew.jsx';
 import About from './components/About.jsx';
 import Work from './components/Work.jsx';
 import Demo from './components/Demo.jsx';
 import { Skills, Contact } from './components/More.jsx';
 
-// Alternative looks, picked with ?style=
-const variants = {
+// Alternative looks, picked with ?style= (left out of the Cursor Crew trial build)
+const variants = import.meta.env.VITE_CREW ? {} : {
   editorial: lazy(() => import('./variants/Editorial.jsx')),
   bento: lazy(() => import('./variants/Bento.jsx')),
   brutal: lazy(() => import('./variants/Brutal.jsx')),
@@ -31,8 +32,10 @@ const variants = {
 // The compare page passes its choices in the hash, which survives any host.
 const query = new URLSearchParams(location.search || location.hash.slice(1));
 const embedded = query.has('embed');
+// Cursor Crew is on trial: ?crew, or a preview built with VITE_CREW=1
+const crewOn = query.has('crew') || Boolean(import.meta.env.VITE_CREW);
 // The switcher shows only in preview builds or with ?pick
-const picking = !embedded && (import.meta.env.MODE === 'preview' || query.has('pick'));
+const picking = !embedded && !import.meta.env.VITE_CREW && (import.meta.env.MODE === 'preview' || query.has('pick'));
 const asked = query.get('style');
 const first = looks.some(([id]) => id === asked) ? asked : 'space';
 
@@ -119,6 +122,7 @@ export default function App() {
           <Skills />
           <Contact />
         </main>
+        {crewOn && <Crew redo={lang} />}
         {switcher}
       </MotionConfig>
     </Lang.Provider>
