@@ -45,7 +45,7 @@ const rows = [
 ];
 
 // A tilted wall of the real projects that lays flat as you scroll into it.
-function Wall() {
+export function Wall() {
   const ref = useRef(null);
   const calm = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });

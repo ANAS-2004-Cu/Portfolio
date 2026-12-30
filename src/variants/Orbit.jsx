@@ -10,7 +10,7 @@ import './orbit.css';
 const words = skills.flatMap(([, l]) => l);
 
 // Technologies on a globe that turns by itself and follows the pointer.
-function Globe() {
+export function Globe() {
   const ref = useRef(null);
   useEffect(() => {
     const items = [...ref.current.children];
